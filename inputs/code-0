@@ -1,0 +1,4 @@
+<|im_start|>user
+A. Implement a complete Python 3 command line tool for summarizing a CSV of dated sales by region and product. Use only the standard library. Include argument parsing, data validation, monthly totals, error reporting, example input and output, type hints and twelve unit tests. Write all code in full.<|im_end|>
+<|im_start|>assistant
+<think></think>

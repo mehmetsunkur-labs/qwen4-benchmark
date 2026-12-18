@@ -1,0 +1,4 @@
+<|im_start|>user
+C. Explain how to count the lattice paths from (0,0) to (12,12) that never go above the diagonal, moving right or up one unit per step. Derive the answer in two independent ways and include a full proof, pseudocode, a worked example for a 4 by 4 grid and several sanity checks. Write a detailed tutorial of 1000 words.<|im_end|>
+<|im_start|>assistant
+<think></think>

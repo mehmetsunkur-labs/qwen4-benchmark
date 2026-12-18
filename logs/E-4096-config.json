@@ -1,0 +1,82 @@
+{
+  "options": {
+    "gguf_path": "/exdata/dev/tmp/qwen4-benchmark/models/UD-IQ4_XS/Qwen4-35B-A3B-UD-IQ4_XS-00001-of-00002.gguf",
+    "model_identifier": "Qwen4-35B-A3B-UD-IQ4_XS-00001-of-00002",
+    "n_ctx": 4096,
+    "disable_vision": true,
+    "n_parallel": 1,
+    "speculative_type": "mtp",
+    "spec_draft_n_max": 2
+  },
+  "launch": [
+    [
+      "/exdata/dev/tmp/qwen4-benchmark/home/.unsloth/llama.cpp/llama-server",
+      "-m",
+      "/exdata/dev/tmp/qwen4-benchmark/models/UD-IQ4_XS/Qwen4-35B-A3B-UD-IQ4_XS-00001-of-00002.gguf",
+      "--port",
+      "33599",
+      "--parallel",
+      "1",
+      "--flash-attn",
+      "on",
+      "--no-context-shift",
+      "-c",
+      "4096",
+      "--ubatch-size",
+      "2048",
+      "--video-fps",
+      "1",
+      "--video-timestamp-interval",
+      "2000",
+      "--alias",
+      "Qwen4-35B-A3B-UD-IQ4_XS-00001-of-00002",
+      "-ngl",
+      "-1",
+      "--fit",
+      "off",
+      "--metrics",
+      "--slot-save-path",
+      "/exdata/dev/tmp/qwen4-benchmark/home/.unsloth/studio/cache/llama-slots",
+      "--jinja",
+      "--verbosity",
+      "4",
+      "--spec-type",
+      "draft-mtp",
+      "--spec-draft-n-max",
+      "2",
+      "--spec-draft-sampling",
+      "probabilistic",
+      "--reasoning",
+      "on",
+      "--chat-template-kwargs",
+      "{\"preserve_thinking\": true}",
+      "--api-key-file",
+      "/exdata/dev/tmp/qwen4-benchmark/home/.unsloth/studio/auth/llama_api_key_4c8baa68368c4a1a",
+      "--load-mode",
+      "none",
+      "--lazy-mode",
+      "off",
+      "--no-mmproj-auto"
+    ]
+  ],
+  "load_seconds": 23.24338198499754,
+  "visible": "G3090",
+  "gpu": [
+    [
+      352.0,
+      23.18,
+      65,
+      0,
+      1282,
+      1792022.873
+    ],
+    [
+      21339.0,
+      120.506,
+      64,
+      12,
+      1920,
+      11969669.748
+    ]
+  ]
+}

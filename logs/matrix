@@ -1,0 +1,94 @@
+repeating 4K baseline with downloads finished and kernels compiled
+2026-12-18 19:25:22 AA-4096-warm-0 in 74 out 128 server 99.6 stream 98.9 prompt 118.7 TTFT 32628.5 ms wall 33.91 s 
+2026-12-18 19:25:56 AA-4096-warm-1 in 74 out 128 server 127.0 stream 126.0 prompt 471.1 TTFT 253.3 ms wall 1.26 s 
+2026-12-18 19:25:57 AA-4096-short-0 in 46 out 128 server 96.8 stream 96.0 prompt 335.7 TTFT 221.2 ms wall 1.54 s 
+2026-12-18 19:25:59 AA-4096-code-0 in 71 out 512 server 120.8 stream 120.6 prompt 545.6 TTFT 206.5 ms wall 4.44 s 
+2026-12-18 19:26:04 AA-4096-reason-0 in 94 out 512 server 110.4 stream 110.2 prompt 670.1 TTFT 209.0 ms wall 4.85 s 
+2026-12-18 19:26:08 AA-4096-prose-0 in 71 out 512 server 101.3 stream 101.1 prompt 503.0 TTFT 211.0 ms wall 5.27 s 
+2026-12-18 19:26:14 AA-4096-short-1 in 46 out 128 server 95.2 stream 94.4 prompt 277.1 TTFT 249.6 ms wall 1.59 s 
+2026-12-18 19:26:15 AA-4096-code-1 in 71 out 512 server 109.5 stream 109.3 prompt 406.0 TTFT 266.6 ms wall 4.94 s 
+2026-12-18 19:26:20 AA-4096-reason-1 in 94 out 512 server 120.3 stream 120.1 prompt 516.2 TTFT 304.3 ms wall 4.56 s 
+2026-12-18 19:26:25 AA-4096-prose-1 in 71 out 512 server 100.1 stream 99.9 prompt 472.3 TTFT 262.3 ms wall 5.38 s 
+2026-12-18 19:26:30 AA-4096-short-2 in 46 out 128 server 108.5 stream 107.7 prompt 340.7 TTFT 219.2 ms wall 1.40 s 
+2026-12-18 19:26:32 AA-4096-code-2 in 71 out 512 server 116.6 stream 116.4 prompt 392.5 TTFT 262.6 ms wall 4.65 s 
+2026-12-18 19:26:36 AA-4096-reason-2 in 94 out 512 server 116.9 stream 116.6 prompt 580.5 TTFT 252.7 ms wall 4.63 s 
+2026-12-18 19:26:41 AA-4096-prose-2 in 71 out 512 server 102.6 stream 102.4 prompt 489.7 TTFT 227.8 ms wall 5.22 s 
+2026-12-18 19:26:46 AA-4096-short-3 in 46 out 128 server 95.3 stream 94.5 prompt 324.1 TTFT 228.0 ms wall 1.57 s 
+2026-12-18 19:26:48 AA-4096-code-3 in 71 out 512 server 121.2 stream 121.0 prompt 484.1 TTFT 224.5 ms wall 4.45 s 
+2026-12-18 19:26:52 AA-4096-reason-3 in 94 out 512 server 115.9 stream 115.8 prompt 607.1 TTFT 241.5 ms wall 4.66 s 
+2026-12-18 19:26:57 AA-4096-prose-3 in 71 out 512 server 101.0 stream 100.8 prompt 436.4 TTFT 259.0 ms wall 5.33 s 
+2026-12-18 19:27:02 AA-4096-short-4 in 46 out 128 server 118.6 stream 117.6 prompt 308.7 TTFT 261.3 ms wall 1.34 s 
+2026-12-18 19:27:04 AA-4096-code-4 in 71 out 512 server 116.3 stream 116.1 prompt 477.9 TTFT 235.1 ms wall 4.64 s 
+2026-12-18 19:27:08 AA-4096-reason-4 in 94 out 512 server 122.3 stream 122.0 prompt 611.4 TTFT 240.0 ms wall 4.43 s 
+2026-12-18 19:27:13 AA-4096-prose-4 in 71 out 512 server 96.0 stream 95.9 prompt 398.9 TTFT 296.2 ms wall 5.63 s 
+2026-12-18 19:27:19 AA-4096-check-0 in 42 out 11 server 146.4 stream 133.0 prompt 302.4 TTFT 221.9 ms wall 0.30 s 
+2026-12-18 19:27:19 AA-4096-check-1 in 34 out 3 server 104.9 stream 70.2 prompt 287.0 TTFT 183.6 ms wall 0.21 s 
+2026-12-18 19:27:19 AA-4096-check-2 in 33 out 5 server 72.9 stream 58.3 prompt 302.2 TTFT 167.8 ms wall 0.24 s 
+2026-12-18 19:27:19 AA-4096-check-3 in 63 out 9 server 90.6 stream 80.7 prompt 461.0 TTFT 195.1 ms wall 0.29 s 
+2026-12-18 19:27:20 AA-4096-check-4 in 46 out 4 server 80.5 stream 103.7 prompt 301.9 TTFT 217.5 ms wall 0.27 s 
+2026-12-18 19:27:20 AA-4096-check-5 in 49 out 8 server 118.3 stream 144.6 prompt 421.3 TTFT 180.5 ms wall 0.25 s 
+2026-12-18 19:27:20 AA-4096-check-6 in 50 out 2 server 63.6 stream 0.0 prompt 413.7 TTFT 176.9 ms wall 0.21 s 
+2026-12-18 19:27:20 AA-4096-check-7 in 40 out 9 server 130.2 stream 115.7 prompt 339.4 TTFT 175.2 ms wall 0.24 s 
+2026-12-18 19:27:21 AA-4096-check-8 in 37 out 2 server 71.4 stream 0.0 prompt 316.0 TTFT 170.0 ms wall 0.20 s 
+2026-12-18 19:27:21 AA-4096-check-9 in 39 out 3 server 92.2 stream 61.6 prompt 316.0 TTFT 195.3 ms wall 0.23 s 
+{"model":"qwen4:latest","created_at":"2026-12-18T19:27:21.738531507Z","response":"","done":true,"done_reason":"unload"}Fri Dec 18 19:27:29 2026 config B 4 False  4096
+Fri Dec 18 19:29:07 2026 B exit 0 score 178.04902234296327
+Fri Dec 18 19:29:07 2026 config C -1 True  4096
+Fri Dec 18 19:30:23 2026 C exit 0 score 222.07047598458996
+Fri Dec 18 19:30:23 2026 config D 0 False  4096
+Fri Dec 18 19:31:56 2026 D exit 0 score 165.49428577225135
+Fri Dec 18 19:31:56 2026 config E 2 False  4096
+Fri Dec 18 19:33:09 2026 E exit 0 score 231.91308529985702
+Fri Dec 18 19:33:09 2026 config F 4 False  4096
+Fri Dec 18 19:34:19 2026 F exit 0 score 241.3946497741086
+scores {'D': 165.49428577225135, 'E': 231.91308529985702, 'F': 241.3946497741086}
+Fri Dec 18 19:34:19 2026 config G 4 True  4096
+Fri Dec 18 19:35:36 2026 G exit 0 score 220.40655692439682
+scores {'D': 165.49428577225135, 'E': 231.91308529985702, 'F': 241.3946497741086, 'G': 220.40655692439682}
+Fri Dec 18 19:35:36 2026 config H 4 False  4096
+Fri Dec 18 19:37:44 2026 H exit 0 score 140.43189079737738
+scores {'B': 178.04902234296327, 'C': 222.07047598458996, 'D': 165.49428577225135, 'E': 231.91308529985702, 'F': 241.3946497741086, 'G': 220.40655692439682, 'H': 140.43189079737738}
+selected F (4, False, 'UD-IQ4_XS')
+Fri Dec 18 19:37:44 2026 config FL 4 False UD-IQ4_XS 262144
+Fri Dec 18 19:40:09 2026 FL exit 1 score 0
+hmark/scripts/bench.py", line 90, in record
+    with Sample() as s:result=req(engine,prompt,cap,ctx,527+rep,temperature)
+                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/exdata/dev/tmp/qwen4-benchmark/scripts/bench.py", line 62, in req
+    obj=json.loads(line)
+        ^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/json/__init__.py", line 346, in loads
+    return _default_decoder.decode(s)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/json/decoder.py", line 337, in decode
+    obj, end = self.raw_decode(s, idx=_w(s, 0).end())
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/json/decoder.py", line 355, in raw_decode
+    raise JSONDecodeError("Expecting value", s, err.value) from None
+json.decoder.JSONDecodeError: Expecting value: line 1 column 1 (char 0)
+
+Fri Dec 18 19:43:07 2026 FL exit 1 score 0
+ve(port,length,i)
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/exdata/dev/tmp/qwen4-benchmark/scripts/bench.py", line 90, in record
+    now=time.strftime('%F %T')
+                              ^
+  File "/exdata/dev/tmp/qwen4-benchmark/scripts/bench.py", line 62, in req
+    if line==b'[DONE]':break
+        ^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/json/__init__.py", line 346, in loads
+    return _default_decoder.decode(s)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/json/decoder.py", line 337, in decode
+    obj, end = self.raw_decode(s, idx=_w(s, 0).end())
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/json/decoder.py", line 355, in raw_decode
+    raise JSONDecodeError("Expecting value", s, err.value) from None
+json.decoder.JSONDecodeError: Expecting value: line 1 column 1 (char 0)
+
+Traceback (most recent call last):
+  File "/exdata/dev/tmp/qwen4-benchmark/scripts/matrix.py", line 41, in <module>
+    run(win+'L',*sel,ctx=262144)
+  File "/exdata/dev/tmp/qwen4-benchmark/scripts/matrix.py", line 24, in run
+    raise RuntimeError(c+' failed')
+RuntimeError: FL failed

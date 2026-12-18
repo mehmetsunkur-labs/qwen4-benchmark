@@ -1,0 +1,11 @@
+# Model weights (~75 GB), environment and isolated home (API keys, Ollama key, caches)
+models/
+venv/
+home/
+env.local.sh
+
+# Generated or duplicated artifacts
+repeats/
+*.zip
+__pycache__/
+*.pyc

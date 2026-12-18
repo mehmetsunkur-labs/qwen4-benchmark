@@ -1,0 +1,44 @@
+starting Ollama large context
+2026-12-18 18:32:18 AL-262144-warm-0 in 74 out 128 server 64.2 stream 63.7 prompt 75.3 TTFT 31545.2 ms wall 33.54 s 
+2026-12-18 18:32:52 AL-262144-warm-1 in 74 out 128 server 78.3 stream 77.7 prompt 221.9 TTFT 403.9 ms wall 2.04 s 
+2026-12-18 18:32:54 AL-262144-short-0 in 46 out 128 server 62.5 stream 62.0 prompt 140.0 TTFT 405.0 ms wall 2.45 s 
+2026-12-18 18:32:56 AL-262144-short-1 in 46 out 128 server 59.6 stream 59.1 prompt 129.9 TTFT 469.3 ms wall 2.62 s 
+2026-12-18 18:32:59 AL-262144-short-2 in 46 out 128 server 64.0 stream 63.5 prompt 151.5 TTFT 374.1 ms wall 2.37 s 
+2026-12-18 18:33:01 AL-262144-short-3 in 46 out 128 server 59.5 stream 59.1 prompt 139.8 TTFT 393.3 ms wall 2.54 s 
+2026-12-18 18:33:04 AL-262144-short-4 in 46 out 128 server 77.0 stream 76.4 prompt 139.5 TTFT 392.7 ms wall 2.05 s 
+2026-12-18 18:33:06 AL-262144-archive512-0 in 512 out 512 server 62.1 stream 62.0 prompt 855.4 TTFT 677.3 ms wall 8.93 s True
+2026-12-18 18:33:15 AL-262144-archive4096-0 in 4096 out 512 server 33.9 stream 33.9 prompt 1053.0 TTFT 3987.2 ms wall 19.07 s False
+2026-12-18 18:33:34 AL-262144-archive16384-0 in 16384 out 512 server 51.9 stream 51.8 prompt 1052.2 TTFT 15756.2 ms wall 25.62 s True
+2026-12-18 18:34:00 AL-262144-archive32768-0 in 32768 out 512 server 52.4 stream 52.3 prompt 1006.3 TTFT 32993.4 ms wall 42.76 s True
+2026-12-18 18:34:42 AL-262144-archive65536-0 in 65536 out 512 server 47.2 stream 47.1 prompt 1032.8 TTFT 63796.5 ms wall 74.65 s True
+2026-12-18 18:35:57 AL-262144-archive131072-0 in 131072 out 512 server 41.6 stream 41.5 prompt 973.6 TTFT 135663.7 ms wall 147.99 s True
+2026-12-18 18:38:25 AL-262144-archive261543-0 in 261543 out 512 server 32.9 stream 32.9 prompt 902.1 TTFT 291576.9 ms wall 307.15 s True
+2026-12-18 18:43:32 AL-262144-archive512-1 in 512 out 512 server 65.4 stream 65.3 prompt 727.8 TTFT 2992.1 ms wall 10.82 s True
+2026-12-18 18:43:43 AL-262144-archive4096-1 in 4096 out 512 server 65.2 stream 65.1 prompt 1071.6 TTFT 3892.3 ms wall 11.74 s True
+2026-12-18 18:43:55 AL-262144-archive16384-1 in 16384 out 512 server 63.9 stream 63.8 prompt 1057.9 TTFT 15584.0 ms wall 23.59 s True
+2026-12-18 18:44:19 AL-262144-archive32768-1 in 32768 out 512 server 54.1 stream 54.0 prompt 1043.5 TTFT 31593.0 ms wall 41.07 s True
+2026-12-18 18:45:00 AL-262144-archive65536-1 in 65536 out 512 server 37.3 stream 37.3 prompt 1003.9 TTFT 65678.7 ms wall 79.41 s True
+2026-12-18 18:46:19 AL-262144-archive131072-1 in 131072 out 512 server 33.2 stream 33.2 prompt 947.8 TTFT 139277.2 ms wall 154.70 s True
+2026-12-18 18:48:54 AL-262144-archive261543-1 in 261543 out 512 server 30.9 stream 30.8 prompt 879.6 TTFT 299588.4 ms wall 316.18 s True
+2026-12-18 18:54:10 AL-262144-archive512-2 in 512 out 512 server 53.6 stream 53.5 prompt 623.0 TTFT 3966.4 ms wall 13.52 s True
+2026-12-18 18:54:24 AL-262144-archive4096-2 in 4096 out 512 server 71.2 stream 71.0 prompt 1016.8 TTFT 4143.0 ms wall 11.34 s True
+2026-12-18 18:54:35 AL-262144-archive16384-2 in 16384 out 512 server 50.9 stream 50.8 prompt 1053.4 TTFT 15716.6 ms wall 25.79 s True
+2026-12-18 18:55:01 AL-262144-archive32768-2 in 32768 out 512 server 48.1 stream 48.0 prompt 1008.4 TTFT 32925.7 ms wall 43.57 s True
+2026-12-18 18:55:44 AL-262144-archive65536-2 in 65536 out 512 server 48.0 stream 47.9 prompt 1008.3 TTFT 65635.5 ms wall 76.31 s True
+2026-12-18 18:57:01 AL-262144-archive131072-2 in 131072 out 512 server 43.5 stream 43.5 prompt 981.4 TTFT 134440.7 ms wall 146.21 s True
+2026-12-18 18:59:27 AL-262144-archive261543-2 in 261543 out 512 server 33.6 stream 33.5 prompt 906.0 TTFT 289956.7 ms wall 305.23 s True
+2026-12-18 19:04:32 AL-262144-archive512-3 in 512 out 512 server 65.9 stream 65.8 prompt 725.7 TTFT 2742.5 ms wall 10.51 s True
+2026-12-18 19:04:43 AL-262144-archive4096-3 in 4096 out 512 server 59.3 stream 59.2 prompt 1070.6 TTFT 3912.4 ms wall 12.55 s True
+2026-12-18 19:04:55 AL-262144-archive16384-3 in 16384 out 512 server 50.9 stream 50.8 prompt 1054.9 TTFT 15672.5 ms wall 25.73 s True
+2026-12-18 19:05:21 AL-262144-archive32768-3 in 32768 out 512 server 52.6 stream 52.5 prompt 1005.8 TTFT 32969.8 ms wall 42.70 s True
+2026-12-18 19:06:04 AL-262144-archive65536-3 in 65536 out 512 server 47.4 stream 47.3 prompt 1006.8 TTFT 65557.5 ms wall 76.36 s True
+2026-12-18 19:07:20 AL-262144-archive131072-3 in 131072 out 512 server 38.1 stream 38.0 prompt 959.1 TTFT 137734.0 ms wall 151.22 s True
+2026-12-18 19:09:51 AL-262144-archive261543-3 in 261543 out 512 server 29.9 stream 29.8 prompt 870.1 TTFT 302752.2 ms wall 319.93 s True
+2026-12-18 19:15:11 AL-262144-archive512-4 in 512 out 512 server 56.7 stream 56.6 prompt 639.1 TTFT 3537.1 ms wall 12.56 s True
+2026-12-18 19:15:24 AL-262144-archive4096-4 in 4096 out 512 server 49.5 stream 49.4 prompt 1022.3 TTFT 4100.4 ms wall 14.44 s True
+2026-12-18 19:15:38 AL-262144-archive16384-4 in 16384 out 512 server 74.1 stream 73.9 prompt 1053.0 TTFT 15740.4 ms wall 22.65 s True
+2026-12-18 19:16:01 AL-262144-archive32768-4 in 32768 out 512 server 55.8 stream 55.7 prompt 1058.8 TTFT 31131.7 ms wall 40.31 s True
+2026-12-18 19:16:41 AL-262144-archive65536-4 in 65536 out 512 server 47.8 stream 47.7 prompt 1036.0 TTFT 63591.4 ms wall 74.31 s True
+2026-12-18 19:17:56 AL-262144-archive131072-4 in 131072 out 198 server 41.5 stream 41.7 prompt 983.2 TTFT 134032.6 ms wall 138.81 s True
+2026-12-18 19:20:15 AL-262144-archive261543-4 in 261543 out 512 server 32.6 stream 32.6 prompt 904.6 TTFT 290514.7 ms wall 306.23 s True
+{"model":"qwen4:latest","created_at":"2026-12-18T19:25:21.454410684Z","response":"","done":true,"done_reason":"unload"}

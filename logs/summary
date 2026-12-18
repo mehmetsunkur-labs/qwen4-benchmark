@@ -1,0 +1,27 @@
+A short 93.07 code 111.17 reason 111.69 prose 91.55 score 101.42 median_ttft_ms 205.69 total_wall_s 97.29 gpu_tpj 0.31 0 / 0
+AA short 96.04 code 116.38 reason 116.64 prose 100.79 score 107.06 median_ttft_ms 240.75 total_wall_s 80.52 gpu_tpj 0.32 8 / 10
+B short 168.21 code 199.77 reason 184.74 prose 161.88 score 178.05 median_ttft_ms 236.65 total_wall_s 51.71 gpu_tpj 0.47 7 / 10
+C short 210.00 code 263.54 reason 230.42 prose 190.72 score 222.07 median_ttft_ms 185.42 total_wall_s 41.07 gpu_tpj 0.60 7 / 10
+D short 165.18 code 166.31 reason 164.81 prose 165.68 score 165.49 median_ttft_ms 198.86 total_wall_s 54.28 gpu_tpj 0.45 8 / 10
+E short 215.32 code 263.42 reason 247.02 prose 206.46 score 231.91 median_ttft_ms 195.72 total_wall_s 39.60 gpu_tpj 0.63 8 / 10
+F short 258.11 code 289.70 reason 245.71 prose 184.81 score 241.39 median_ttft_ms 172.00 total_wall_s 38.83 gpu_tpj 0.63 8 / 10
+G short 231.78 code 269.40 reason 222.62 prose 169.77 score 220.41 median_ttft_ms 241.19 total_wall_s 44.26 gpu_tpj 0.57 8 / 10
+G2 short 134.62 code 184.74 reason 150.68 prose 119.43 score 145.45 median_ttft_ms 267.92 total_wall_s 62.86 gpu_tpj 0.47 8 / 10
+H short 129.40 code 167.01 reason 160.06 prose 112.43 score 140.43 median_ttft_ms 332.52 total_wall_s 65.85 gpu_tpj 0.42 7 / 10
+AL archive512 5 61.96 tok/s, 10.82 s, 2.99 TTFT, 5 codes
+FL archive512 5 200.06 tok/s, 4.89 s, 2.32 TTFT, 5 codes
+AL archive4096 5 59.18 tok/s, 12.55 s, 3.99 TTFT, 5 codes
+FL archive4096 5 173.22 tok/s, 4.20 s, 1.27 TTFT, 5 codes
+AL archive16384 5 51.79 tok/s, 25.62 s, 15.72 TTFT, 5 codes
+FL archive16384 5 162.97 tok/s, 7.76 s, 4.60 TTFT, 5 codes
+AL archive32768 5 52.53 tok/s, 42.70 s, 32.93 TTFT, 5 codes
+FL archive32768 5 165.98 tok/s, 12.10 s, 9.47 TTFT, 5 codes
+AL archive65536 5 47.34 tok/s, 76.31 s, 65.56 TTFT, 5 codes
+FL archive65536 5 144.64 tok/s, 23.31 s, 19.71 TTFT, 5 codes
+AL archive131072 5 41.48 tok/s, 147.99 s, 135.66 TTFT, 5 codes
+FL archive131072 5 124.95 tok/s, 47.34 s, 43.24 TTFT, 5 codes
+AL archive261543 5 32.55 tok/s, 307.15 s, 291.58 TTFT, 5 codes
+FL archive261543 5 100.93 tok/s, 108.54 s, 104.04 TTFT, 5 codes
+output length mismatches [('AL-262144-archive131072-4', 198, 512)]
+cached []
+validated matched prompts

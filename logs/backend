@@ -1,0 +1,48 @@
+[llama-prebuilt] no existing llama.cpp install detected at /exdata/dev/tmp/qwen4-benchmark/home/.unsloth/llama.cpp; performing fresh prebuilt install
+[llama-prebuilt] published_release: repo=unslothai/llama.cpp
+[llama-prebuilt] published_release: tag=b13171-mix-8dc11a8
+[llama-prebuilt] published_release: manifest=llama-prebuilt-manifest.json
+[llama-prebuilt] published_release: upstream_tag=b13171
+[llama-prebuilt] published_release: source_repo=unslothai/llama.cpp
+[llama-prebuilt] published_release: source_commit=d77cbe872d09cc0863b41309ae5b710ebd1247be
+[llama-prebuilt] torch_cuda_preference: import failed: No module named 'torch'
+[llama-prebuilt] linux_cuda_selection: release=b13171-mix-8dc11a8
+[llama-prebuilt] linux_cuda_selection: detected_sms=86
+[llama-prebuilt] linux_cuda_selection: detected_runtime_lines=cuda13,cuda12
+[llama-prebuilt] linux_cuda_selection: driver_runtime_lines=cuda13,cuda12
+[llama-prebuilt] linux_cuda_selection: compatible_runtime_lines=cuda13,cuda12
+[llama-prebuilt] linux_cuda_selection: runtime_dirs cuda13=/usr/local/lib/ollama/cuda_v13
+[llama-prebuilt] linux_cuda_selection: runtime_dirs cuda12=/usr/local/cuda-12.9/targets/x86_64-linux/lib,/usr/local/lib/ollama/cuda_v12
+[llama-prebuilt] linux_cuda_selection: published_assets=app-b13171-mix-8dc11a8-linux-x64-cuda12-legacy.tar.gz,app-b13171-mix-8dc11a8-linux-x64-cuda12-newer.tar.gz,app-b13171-mix-8dc11a8-linux-x64-cuda12-older.tar.gz,app-b13171-mix-8dc11a8-linux-x64-cuda12-portable.tar.gz,app-b13171-mix-8dc11a8-linux-x64-cuda13-newer.tar.gz,app-b13171-mix-8dc11a8-linux-x64-cuda13-older.tar.gz,app-b13171-mix-8dc11a8-linux-x64-cuda13-portable.tar.gz
+[llama-prebuilt] linux_cuda_selection: accept app-b13171-mix-8dc11a8-linux-x64-cuda13-newer.tar.gz runtime_line=cuda13 coverage_class=newer coverage=86-120 supported=86,89,90,100,103,120
+[llama-prebuilt] linux_cuda_selection: accept app-b13171-mix-8dc11a8-linux-x64-cuda13-older.tar.gz runtime_line=cuda13 coverage_class=older coverage=75-89 supported=75,80,86,89
+[llama-prebuilt] linux_cuda_selection: accept app-b13171-mix-8dc11a8-linux-x64-cuda13-portable.tar.gz runtime_line=cuda13 coverage_class=portable coverage=75-120 supported=75,80,86,89,90,100,103,120
+[llama-prebuilt] linux_cuda_selection: reject app-b13171-mix-8dc11a8-linux-x64-cuda12-legacy.tar.gz runtime_line=cuda12 coverage_class=legacy coverage=50-61 supported=50,52,60,61 reasons=missing_sms=86 out_of_range_sms=86
+[llama-prebuilt] linux_cuda_selection: accept app-b13171-mix-8dc11a8-linux-x64-cuda12-newer.tar.gz runtime_line=cuda12 coverage_class=newer coverage=86-120 supported=86,89,90,100,103,120
+[llama-prebuilt] linux_cuda_selection: accept app-b13171-mix-8dc11a8-linux-x64-cuda12-older.tar.gz runtime_line=cuda12 coverage_class=older coverage=70-89 supported=70,75,80,86,89
+[llama-prebuilt] linux_cuda_selection: accept app-b13171-mix-8dc11a8-linux-x64-cuda12-portable.tar.gz runtime_line=cuda12 coverage_class=portable coverage=70-120 supported=70,75,80,86,89,90,100,103,120
+[llama-prebuilt] linux_cuda_selection: attempt_order=app-b13171-mix-8dc11a8-linux-x64-cuda13-older.tar.gz,app-b13171-mix-8dc11a8-linux-x64-cuda13-portable.tar.gz,app-b13171-mix-8dc11a8-linux-x64-cuda12-older.tar.gz,app-b13171-mix-8dc11a8-linux-x64-cuda12-portable.tar.gz
+[llama-prebuilt] linux_cuda_selection: attempt app-b13171-mix-8dc11a8-linux-x64-cuda13-older.tar.gz runtime_line=cuda13 coverage_class=older
+[llama-prebuilt] selected app-b13171-mix-8dc11a8-linux-x64-cuda13-older.tar.gz (published) from published release b13171-mix-8dc11a8 for Linux x86_64
+[llama-prebuilt] created install staging dir /exdata/dev/tmp/qwen4-benchmark/home/.unsloth/.staging/llama.cpp.staging-r95br9qk
+[llama-prebuilt] hydrating exact llama.cpp source for unslothai/llama.cpp@d77cbe872d09cc0863b41309ae5b710ebd1247be into /exdata/dev/tmp/qwen4-benchmark/home/.unsloth/.staging/llama.cpp.staging-r95br9qk
+[llama-prebuilt] downloading llama.cpp source tree for unslothai/llama.cpp@d77cbe872d09cc0863b41309ae5b710ebd1247be
+Downloading llama.cpp-source-d77cbe872d09cc0863b41309ae5b710ebd1247be.tar.gz:   6.7% (1.0 MiB/14.9 MiB) at 586.4 KiB/s
+Downloading llama.cpp-source-d77cbe872d09cc0863b41309ae5b710ebd1247be.tar.gz:  26.8% (4.0 MiB/14.9 MiB) at 842.8 KiB/s
+Downloading llama.cpp-source-d77cbe872d09cc0863b41309ae5b710ebd1247be.tar.gz:  53.6% (8.0 MiB/14.9 MiB) at 1.1 MiB/s
+Downloading llama.cpp-source-d77cbe872d09cc0863b41309ae5b710ebd1247be.tar.gz:  80.4% (12.0 MiB/14.9 MiB) at 1.0 MiB/s
+Downloading llama.cpp-source-d77cbe872d09cc0863b41309ae5b710ebd1247be.tar.gz: 100.0% (14.9 MiB/14.9 MiB) at 982.9 KiB/s
+[llama-prebuilt] verified llama.cpp source tree for unslothai/llama.cpp@d77cbe872d09cc0863b41309ae5b710ebd1247be sha256=cd9b359885455fa13430ecbcf5de399d946ed5b7b0596e3d15d38f9931a00ccd
+[llama-prebuilt] removed 5 contributor-only agent instruction file(s) from staged source
+[llama-prebuilt] overlaying prebuilt bundle app-b13171-mix-8dc11a8-linux-x64-cuda13-older.tar.gz into /exdata/dev/tmp/qwen4-benchmark/home/.unsloth/.staging/llama.cpp.staging-r95br9qk
+[llama-prebuilt] downloading app-b13171-mix-8dc11a8-linux-x64-cuda13-older.tar.gz from published release
+Downloading app-b13171-mix-8dc11a8-linux-x64-cuda13-older.tar.gz:   0.3% (1.0 MiB/338.1 MiB) at 310.3 KiB/s
+Downloading app-b13171-mix-8dc11a8-linux-x64-cuda13-older.tar.gz:  25.1% (85.0 MiB/338.1 MiB) at 335.6 KiB/s
+Downloading app-b13171-mix-8dc11a8-linux-x64-cuda13-older.tar.gz:  50.3% (170.0 MiB/338.1 MiB) at 408.3 KiB/s
+Downloading app-b13171-mix-8dc11a8-linux-x64-cuda13-older.tar.gz:  75.1% (254.0 MiB/338.1 MiB) at 508.4 KiB/s
+Downloading app-b13171-mix-8dc11a8-linux-x64-cuda13-older.tar.gz: 100.0% (338.1 MiB/338.1 MiB) at 567.9 KiB/s
+[llama-prebuilt] verified prebuilt archive app-b13171-mix-8dc11a8-linux-x64-cuda13-older.tar.gz sha256=1fb9557ec965b60985baccf2c36cc2b2addc3fc55f091adec19674139ac657f0
+[llama-prebuilt] activating staged install /exdata/dev/tmp/qwen4-benchmark/home/.unsloth/.staging/llama.cpp.staging-r95br9qk -> /exdata/dev/tmp/qwen4-benchmark/home/.unsloth/llama.cpp
+[llama-prebuilt] activated staged install at /exdata/dev/tmp/qwen4-benchmark/home/.unsloth/llama.cpp
+[llama-prebuilt] confirming activated install tree at /exdata/dev/tmp/qwen4-benchmark/home/.unsloth/llama.cpp
+[llama-prebuilt] activated install tree confirmed at /exdata/dev/tmp/qwen4-benchmark/home/.unsloth/llama.cpp

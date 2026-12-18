@@ -1,0 +1,1 @@
+{"model":"qwen4:latest","created_at":"2026-12-18T18:30:36.017087315Z","response":"The capital of France is **Paris**.","done":true,"done_reason":"stop","total_duration":215011594916,"load_duration":133565471737,"prompt_eval_count":18,"prompt_eval_cached_count":0,"prompt_eval_duration":65088574000,"eval_count":9,"eval_duration":16351877000}

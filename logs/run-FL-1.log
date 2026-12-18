@@ -1,0 +1,891 @@
+verified split test exit 0
+starting FL 262144 {'gguf_path': '/exdata/dev/tmp/qwen4-benchmark/models/UD-IQ4_XS/Qwen4-35B-A3B-UD-IQ4_XS-00001-of-00002.gguf', 'model_identifier': 'Qwen4-35B-A3B-UD-IQ4_XS-00001-of-00002', 'n_ctx': 262144, 'disable_vision': True, 'n_parallel': 1, 'speculative_type': 'mtp', 'spec_draft_n_max': 4, 'cache_type_kv': 'q4_0'} Fri Dec 18 19:42:00 2026 G3090
+2026-12-18 19:42:02 [info     ] GGUF metadata: context_length=1048576
+2026-12-18 19:42:02 [info     ] GGUF metadata: chat_template=11373 chars
+2026-12-18 19:42:02 [info     ] GGUF metadata: model supports reasoning (enable_thinking + reasoning_effort: ['low', 'high', 'xhigh'])
+2026-12-18 19:42:02 [info     ] GGUF metadata: model supports preserve_thinking
+2026-12-18 19:42:02 [info     ] GGUF metadata: model supports tool calling
+2026-12-18 19:42:02 [debug    ] GGUF metadata: context_length=1048576
+2026-12-18 19:42:02 [debug    ] GGUF metadata: chat_template=11373 chars
+2026-12-18 19:42:02 [debug    ] GGUF metadata: model supports reasoning (enable_thinking + reasoning_effort: ['low', 'high', 'xhigh'])
+2026-12-18 19:42:02 [debug    ] GGUF metadata: model supports preserve_thinking
+2026-12-18 19:42:02 [debug    ] GGUF metadata: model supports tool calling
+2026-12-18 19:42:02 [info     ] GPU fit: 11.05 GB of input embeddings and lookup tables stay in host memory; not charged to VRAM.
+2026-12-18 19:42:03 [info     ] Spilled MoE context ceiling: 510464 tokens (resident 269056).
+2026-12-18 19:42:03 [info     ] Qwen4 on GPU: keeping --ubatch-size 512; 2048 (+1820 MiB compute buffer) would need 25116 MiB of a 23389 MiB GPU budget and 256 MiB must stay free.
+2026-12-18 19:42:03 [info     ] GGUF size: 29.8 GB, est. KV cache: 1.8 GB, MTP reserve: 0.77 GB (draft KV @ 262144 x 1 slots, ubatch 512, n_max 4), context: 262144, GPUs free: [(1, 24126)], selected: [1], --fit: off
+Hardware detected: CPU training backend (no PyTorch/MLX GPU backend available)
+2026-12-18 19:42:03 [info     ] Lookup tables: keeping the 10.7 GB lookup table in RAM (--lazy-mode off); free RAM covers it beside the weights and the KV cache.
+2026-12-18 19:42:03 [info     ] Load mode: the whole load (35.8 GB) fits without paging, using --load-mode none.
+2026-12-18 19:42:03 [info     ] KV cache type: q4_0
+2026-12-18 19:42:03 [info     ] Spec decoding: draft-mtp (MTP-only)
+2026-12-18 19:42:03 [info     ] Reasoning model: {'enable_thinking': True, 'preserve_thinking': True} by default (launched as --reasoning on --chat-template-kwargs {"preserve_thinking": true})
+2026-12-18 19:42:03 [info     ] Load mode: --load-mode none
+2026-12-18 19:42:03 [info     ] Lookup tables: --lazy-mode off
+2026-12-18 19:42:03 [info     ] Host RAM: llama-server peaks at about 23.1 GB resident (host-side weights, checkpoints, prompt cache, server).
+2026-12-18 19:42:04 [debug    ] Failed to set ROCm visibility env vars for child: No module named 'torch'
+2026-12-18 19:42:04 [info     ] llama-server stdout/stderr -> /exdata/dev/tmp/qwen4-benchmark/home/.unsloth/studio/logs/llama-server/llama-1797622924-port-53203-try0.log
+2026-12-18 19:42:04 [info     ] CUDA pins: GGML_CUDA_HC_PROMPT_FUSE=1, GGML_CUDA_MMQ_FIXUP_FAST=1.
+2026-12-18 19:42:04 [info     ] Starting llama-server: /exdata/dev/tmp/qwen4-benchmark/home/.unsloth/llama.cpp/llama-server -m /exdata/dev/tmp/qwen4-benchmark/models/UD-IQ4_XS/Qwen4-35B-A3B-UD-IQ4_XS-00001-of-00002.gguf --port 53203 --parallel 1 --flash-attn on --no-context-shift -c 262144 --video-fps 1 --video-timestamp-interval 2000 --alias Qwen4-35B-A3B-UD-IQ4_XS-00001-of-00002 -ngl -1 --fit off --metrics --slot-save-path /exdata/dev/tmp/qwen4-benchmark/home/.unsloth/studio/cache/llama-slots --jinja --verbosity 4 --cache-type-k q4_0 --cache-type-v q4_0 --spec-type draft-mtp --spec-draft-n-max 4 --spec-draft-sampling probabilistic --reasoning on --chat-template-kwargs {"preserve_thinking": true} --api-key-file /exdata/dev/tmp/qwen4-benchmark/home/.unsloth/studio/auth/llama_api_key_0f643fcdd2e9cf28 --load-mode none --lazy-mode off --no-mmproj-auto
+2026-12-18 19:42:04 [debug    ] [llama-server] 0.00.308.528 I srv  llama_server: initializing ...
+2026-12-18 19:42:04 [debug    ] [llama-server] 0.00.308.589 I cmn  common_param: common_params_print_info: build 13171 (d77cbe872) with GNU 11.4.0 for Linux x86_64 (Compiled by the Unsloth team)
+2026-12-18 19:42:04 [debug    ] [llama-server] 0.00.308.594 I cmn  common_param: common_params_print_info: verbosity = 4 (adjust with the `-lv N` CLI arg)
+2026-12-18 19:42:04 [debug    ] [llama-server] 0.00.308.595 I cmn  common_param: device_info:
+2026-12-18 19:42:04 [debug    ] [llama-server] 0.00.554.863 I cmn  common_param:   - CUDA0   : NVIDIA GeForce RTX 3090 (24126 MiB, 23861 MiB free)
+2026-12-18 19:42:04 [debug    ] [llama-server] 0.00.554.891 I cmn  common_param:   - CPU     : 12th Gen Intel(R) Core(TM) i7-12700H (63984 MiB, 63984 MiB free)
+2026-12-18 19:42:04 [debug    ] [llama-server] 0.00.555.061 I cmn  common_param: system_info: n_threads = 6 (n_threads_batch = 6) / 20 | CUDA : ARCHS = 750,800,860,890 | USE_GRAPHS = 1 | FA_QUANTS = q4_0-q4_0,q8_0-q8_0,f16-f16,bf16-bf16,f8_e4m3-f8_e4m3 | CPU : SSE3 = 1 | SSSE3 = 1 | AVX = 1 | AVX_VNNI = 1 | AVX2 = 1 | F16C = 1 | FMA = 1 | BMI2 = 1 | LLAMAFILE = 1 | OPENMP = 1 | REPACK = 1 |
+2026-12-18 19:42:04 [debug    ] [llama-server] 0.00.555.208 I srv  init_listene: running without SSL
+2026-12-18 19:42:04 [debug    ] [llama-server] 0.00.555.270 I srv  init_listene: api_keys: ****1mlo
+2026-12-18 19:42:04 [debug    ] [llama-server] 0.00.555.328 I srv          init: using 19 threads for HTTP server
+2026-12-18 19:42:04 [debug    ] [llama-server] 0.00.558.480 I srv    load_model: loading model '/exdata/dev/tmp/qwen4-benchmark/models/UD-IQ4_XS/Qwen4-35B-A3B-UD-IQ4_XS-00001-of-00002.gguf'
+2026-12-18 19:42:04 [debug    ] [llama-server] 0.00.558.487 I srv    load_model: local path '/exdata/dev/tmp/qwen4-benchmark/models/UD-IQ4_XS/Qwen4-35B-A3B-UD-IQ4_XS-00001-of-00002.gguf'
+2026-12-18 19:42:04 [debug    ] [llama-server] 0.00.741.015 I llama_model_loader: additional 1 GGUFs metadata loaded.
+2026-12-18 19:42:04 [debug    ] [llama-server] 0.00.741.047 I llama_model_loader: loaded meta data with 70 key-value pairs and 912 tensors from /exdata/dev/tmp/qwen4-benchmark/models/UD-IQ4_XS/Qwen4-35B-A3B-UD-IQ4_XS-00001-of-00002.gguf (version GGUF V3 (latest))
+2026-12-18 19:42:04 [debug    ] [llama-server] 0.00.741.178 I llama_model_loader: Dumping metadata keys/values. Note: KV overrides do not apply in this output.
+2026-12-18 19:42:04 [debug    ] [llama-server] 0.00.741.205 I llama_model_loader: - kv   0:                       general.architecture str              = qwen4exp
+2026-12-18 19:42:04 [debug    ] [llama-server] 0.00.741.211 I llama_model_loader: - kv   1:                               general.type str              = model
+2026-12-18 19:42:04 [debug    ] [llama-server] 0.00.741.220 I llama_model_loader: - kv   2:                     general.sampling.top_k i32              = 20
+2026-12-18 19:42:04 [debug    ] [llama-server] 0.00.741.246 I llama_model_loader: - kv   3:                     general.sampling.top_p f32              = 0.950000
+2026-12-18 19:42:04 [debug    ] [llama-server] 0.00.741.253 I llama_model_loader: - kv   4:                      general.sampling.temp f32              = 1.000000
+2026-12-18 19:42:04 [debug    ] [llama-server] 0.00.741.254 I llama_model_loader: - kv   5:                               general.name str              = Qwen4-35B-A3B
+2026-12-18 19:42:04 [debug    ] [llama-server] 0.00.741.256 I llama_model_loader: - kv   6:                         general.size_label str              = 256x23B
+2026-12-18 19:42:04 [debug    ] [llama-server] 0.00.741.257 I llama_model_loader: - kv   7:                            general.license str              = apache-2.0
+2026-12-18 19:42:04 [debug    ] [llama-server] 0.00.741.258 I llama_model_loader: - kv   8:                       general.quantized_by str              = Unsloth
+2026-12-18 19:42:04 [debug    ] [llama-server] 0.00.741.260 I llama_model_loader: - kv   9:                           general.repo_url str              = https://huggingface.co/unsloth
+2026-12-18 19:42:04 [debug    ] [llama-server] 0.00.741.272 I llama_model_loader: - kv  10:                               general.tags arr[str,1]       = ["unsloth"]
+2026-12-18 19:42:04 [debug    ] [llama-server] 0.00.741.274 I llama_model_loader: - kv  11:                       qwen4exp.block_count u32              = 41
+2026-12-18 19:42:04 [debug    ] [llama-server] 0.00.741.275 I llama_model_loader: - kv  12:                    qwen4exp.context_length u32              = 1048576
+2026-12-18 19:42:04 [debug    ] [llama-server] 0.00.741.277 I llama_model_loader: - kv  13:                  qwen4exp.embedding_length u32              = 2048
+2026-12-18 19:42:04 [debug    ] [llama-server] 0.00.741.278 I llama_model_loader: - kv  14:              qwen4exp.attention.head_count u32              = 16
+2026-12-18 19:42:04 [debug    ] [llama-server] 0.00.741.279 I llama_model_loader: - kv  15:           qwen4exp.attention.head_count_kv u32              = 2
+2026-12-18 19:42:04 [debug    ] [llama-server] 0.00.741.286 I llama_model_loader: - kv  16:           qwen4exp.rope.dimension_sections arr[i32,4]       = [11, 11, 10, 0]
+2026-12-18 19:42:04 [debug    ] [llama-server] 0.00.741.291 I llama_model_loader: - kv  17:                    qwen4exp.rope.freq_base f32              = 10000000.000000
+2026-12-18 19:42:04 [debug    ] [llama-server] 0.00.741.293 I llama_model_loader: - kv  18:  qwen4exp.attention.layer_norm_rms_epsilon f32              = 0.000001
+2026-12-18 19:42:04 [debug    ] [llama-server] 0.00.741.294 I llama_model_loader: - kv  19:                      qwen4exp.expert_count u32              = 256
+2026-12-18 19:42:04 [debug    ] [llama-server] 0.00.741.296 I llama_model_loader: - kv  20:                 qwen4exp.expert_used_count u32              = 8
+2026-12-18 19:42:04 [debug    ] [llama-server] 0.00.741.297 I llama_model_loader: - kv  21:              qwen4exp.attention.key_length u32              = 256
+2026-12-18 19:42:04 [debug    ] [llama-server] 0.00.741.298 I llama_model_loader: - kv  22:            qwen4exp.attention.value_length u32              = 256
+2026-12-18 19:42:04 [debug    ] [llama-server] 0.00.741.299 I llama_model_loader: - kv  23:        qwen4exp.expert_feed_forward_length u32              = 512
+2026-12-18 19:42:04 [debug    ] [llama-server] 0.00.741.300 I llama_model_loader: - kv  24: qwen4exp.expert_shared_feed_forward_length u32              = 512
+2026-12-18 19:42:04 [debug    ] [llama-server] 0.00.741.301 I llama_model_loader: - kv  25:              qwen4exp.nextn_predict_layers u32              = 1
+2026-12-18 19:42:04 [debug    ] [llama-server] 0.00.741.302 I llama_model_loader: - kv  26:                   qwen4exp.ssm.conv_kernel u32              = 4
+2026-12-18 19:42:04 [debug    ] [llama-server] 0.00.741.303 I llama_model_loader: - kv  27:                    qwen4exp.ssm.state_size u32              = 128
+2026-12-18 19:42:04 [debug    ] [llama-server] 0.00.741.304 I llama_model_loader: - kv  28:                   qwen4exp.ssm.group_count u32              = 16
+2026-12-18 19:42:04 [debug    ] [llama-server] 0.00.741.305 I llama_model_loader: - kv  29:                qwen4exp.ssm.time_step_rank u32              = 32
+2026-12-18 19:42:04 [debug    ] [llama-server] 0.00.741.307 I llama_model_loader: - kv  30:                    qwen4exp.ssm.inner_size u32              = 4096
+2026-12-18 19:42:04 [debug    ] [llama-server] 0.00.741.314 I llama_model_loader: - kv  31:        qwen4exp.attention.recurrent_layers arr[bool,41]     = [true, true, true, false, true, true,...
+2026-12-18 19:42:04 [debug    ] [llama-server] 0.00.741.315 I llama_model_loader: - kv  32:           qwen4exp.full_attention_interval u32              = 4
+2026-12-18 19:42:04 [debug    ] [llama-server] 0.00.741.316 I llama_model_loader: - kv  33:              qwen4exp.rope.dimension_count u32              = 64
+2026-12-18 19:42:04 [debug    ] [llama-server] 0.00.741.317 I llama_model_loader: - kv  34:            qwen4exp.hyper_connection.count u32              = 4
+2026-12-18 19:42:04 [debug    ] [llama-server] 0.00.741.318 I llama_model_loader: - kv  35:         qwen4exp.hyper_connection.low_rank u32              = 256
+2026-12-18 19:42:04 [debug    ] [llama-server] 0.00.741.319 I llama_model_loader: - kv  36:      qwen4exp.attention.indexer.head_count u32              = 4
+2026-12-18 19:42:04 [debug    ] [llama-server] 0.00.741.320 I llama_model_loader: - kv  37:      qwen4exp.attention.indexer.key_length u32              = 128
+2026-12-18 19:42:04 [debug    ] [llama-server] 0.00.741.321 I llama_model_loader: - kv  38:           qwen4exp.attention.indexer.top_k u32              = 2048
+2026-12-18 19:42:04 [debug    ] [llama-server] 0.00.741.326 I llama_model_loader: - kv  39:         qwen4exp.attention.compress_ratios arr[i32,41]      = [0, 0, 0, 4, 0, 0, 0, 4, 0, 0, 0, 4, ...
+2026-12-18 19:42:04 [debug    ] [llama-server] 0.00.741.328 I llama_model_loader: - kv  40:                        qwen4exp.ple.layers arr[i32,1]       = [1]
+2026-12-18 19:42:04 [debug    ] [llama-server] 0.00.741.329 I llama_model_loader: - kv  41:                    qwen4exp.ple.ngram_size u32              = 3
+2026-12-18 19:42:04 [debug    ] [llama-server] 0.00.741.330 I llama_model_loader: - kv  42:               qwen4exp.ple.heads_per_ngram u32              = 8
+2026-12-18 19:42:04 [debug    ] [llama-server] 0.00.741.331 I llama_model_loader: - kv  43:                   qwen4exp.ple.conv_kernel u32              = 4
+2026-12-18 19:42:04 [debug    ] [llama-server] 0.00.741.333 I llama_model_loader: - kv  44:                  qwen4exp.ple.eos_token_id u32              = 248044
+2026-12-18 19:42:04 [debug    ] [llama-server] 0.00.741.334 I llama_model_loader: - kv  45:                qwen4exp.ple.image_token_id u32              = 248056
+2026-12-18 19:42:04 [debug    ] [llama-server] 0.00.741.335 I llama_model_loader: - kv  46:  qwen4exp.embedding_length_per_layer_input u32              = 128
+2026-12-18 19:42:04 [debug    ] [llama-server] 0.00.741.340 I llama_model_loader: - kv  47:             qwen4exp.ple.layer_multipliers arr[u64,3]       = [23703573157769, 20109073645365, 8052...
+2026-12-18 19:42:05 [debug    ] [llama-server] 0.00.741.344 I llama_model_loader: - kv  48:                  qwen4exp.ple.head_offsets arr[u64,16]      = [0, 10000019, 20000098, 30000201, 400...
+2026-12-18 19:42:05 [debug    ] [llama-server] 0.00.741.347 I llama_model_loader: - kv  49:              qwen4exp.ple.head_vocab_sizes arr[u64,16]      = [10000019, 10000079, 10000103, 100001...
+2026-12-18 19:42:05 [debug    ] [llama-server] 0.00.741.349 I llama_model_loader: - kv  50:                       tokenizer.ggml.model str              = gpt2
+2026-12-18 19:42:05 [debug    ] [llama-server] 0.00.741.350 I llama_model_loader: - kv  51:                         tokenizer.ggml.pre str              = qwen4
+2026-12-18 19:42:05 [debug    ] [llama-server] 0.00.741.355 I llama_model_loader: - kv  52:                      tokenizer.ggml.tokens arr[str,248320]  = ["!", "\"", "#", "$", "%", "&", "'", ...
+2026-12-18 19:42:05 [debug    ] [llama-server] 0.00.741.359 I llama_model_loader: - kv  53:                  tokenizer.ggml.token_type arr[i32,248320]  = [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, ...
+2026-12-18 19:42:05 [debug    ] [llama-server] 0.00.741.362 I llama_model_loader: - kv  54:                      tokenizer.ggml.merges arr[str,247587]  = ["Ġ Ġ", "ĠĠ ĠĠ", "i n", "Ġ t",...
+2026-12-18 19:42:05 [debug    ] [llama-server] 0.00.741.364 I llama_model_loader: - kv  55:                tokenizer.ggml.eos_token_id u32              = 248046
+2026-12-18 19:42:05 [debug    ] [llama-server] 0.00.741.365 I llama_model_loader: - kv  56:            tokenizer.ggml.padding_token_id u32              = 248044
+2026-12-18 19:42:05 [debug    ] [llama-server] 0.00.741.366 I llama_model_loader: - kv  57:               tokenizer.ggml.add_bos_token bool             = false
+2026-12-18 19:42:05 [debug    ] [llama-server] 0.00.741.367 I llama_model_loader: - kv  58:               tokenizer.ggml.add_eos_token bool             = false
+2026-12-18 19:42:05 [debug    ] [llama-server] 0.00.741.375 I llama_model_loader: - kv  59:                    tokenizer.chat_template str              = {#- Qwen4 Jinja chat template for com...
+2026-12-18 19:42:05 [debug    ] [llama-server] 0.00.741.376 I llama_model_loader: - kv  60:                tokenizer.ggml.clean_spaces bool             = false
+2026-12-18 19:42:05 [debug    ] [llama-server] 0.00.741.377 I llama_model_loader: - kv  61:               general.quantization_version u32              = 2
+2026-12-18 19:42:05 [debug    ] [llama-server] 0.00.741.378 I llama_model_loader: - kv  62:                          general.file_type u32              = 30
+2026-12-18 19:42:05 [debug    ] [llama-server] 0.00.741.380 I llama_model_loader: - kv  63:                      quantize.imatrix.file str              = Qwen4-35B-A3B-GGUF/imatrix_unsloth.gguf
+2026-12-18 19:42:05 [debug    ] [llama-server] 0.00.741.382 I llama_model_loader: - kv  64:                   quantize.imatrix.dataset str              = unsloth_calibration_Qwen4-35B-A3B.txt
+2026-12-18 19:42:05 [debug    ] [llama-server] 0.00.741.384 I llama_model_loader: - kv  65:             quantize.imatrix.entries_count u32              = 632
+2026-12-18 19:42:05 [debug    ] [llama-server] 0.00.741.385 I llama_model_loader: - kv  66:              quantize.imatrix.chunks_count u32              = 93
+2026-12-18 19:42:05 [debug    ] [llama-server] 0.00.741.386 I llama_model_loader: - kv  67:                                   split.no u16              = 0
+2026-12-18 19:42:05 [debug    ] [llama-server] 0.00.741.387 I llama_model_loader: - kv  68:                        split.tensors.count i32              = 912
+2026-12-18 19:42:05 [debug    ] [llama-server] 0.00.741.388 I llama_model_loader: - kv  69:                                split.count u16              = 2
+2026-12-18 19:42:05 [debug    ] [llama-server] 0.00.741.392 I llama_model_loader: - type  f32:  335 tensors
+2026-12-18 19:42:05 [debug    ] [llama-server] 0.00.741.394 I llama_model_loader: - type  f16:    1 tensors
+2026-12-18 19:42:05 [debug    ] [llama-server] 0.00.741.395 I llama_model_loader: - type q8_0:  302 tensors
+2026-12-18 19:42:05 [debug    ] [llama-server] 0.00.741.395 I llama_model_loader: - type q4_K:   40 tensors
+2026-12-18 19:42:05 [debug    ] [llama-server] 0.00.741.396 I llama_model_loader: - type q5_K:   48 tensors
+2026-12-18 19:42:05 [debug    ] [llama-server] 0.00.741.397 I llama_model_loader: - type q6_K:   81 tensors
+2026-12-18 19:42:05 [debug    ] [llama-server] 0.00.741.398 I llama_model_loader: - type iq4_nl:    1 tensors
+2026-12-18 19:42:05 [debug    ] [llama-server] 0.00.741.398 I llama_model_loader: - type iq4_xs:   80 tensors
+2026-12-18 19:42:05 [debug    ] [llama-server] 0.00.741.399 I llama_model_loader: - type bf16:   24 tensors
+2026-12-18 19:42:05 [debug    ] [llama-server] 0.00.741.404 I print_info: file format = GGUF V3 (latest)
+2026-12-18 19:42:05 [debug    ] [llama-server] 0.00.741.407 I print_info: file type   = IQ4_XS - 4.25 bpw
+2026-12-18 19:42:05 [debug    ] [llama-server] 0.00.741.410 I print_info: file size   = 29.83 GiB (4.54 BPW)
+2026-12-18 19:42:05 [debug    ] [llama-server] 0.00.741.630 I llama_prepare_model_devices: using device CUDA0 (NVIDIA GeForce RTX 3090) (0000:3e:00.0) - 23861 MiB free
+2026-12-18 19:42:05 [debug    ] [llama-server] 0.01.105.468 I load: 0 unused tokens
+2026-12-18 19:42:05 [debug    ] [llama-server] 0.01.254.233 I load: printing all EOG tokens:
+2026-12-18 19:42:05 [debug    ] [llama-server] 0.01.254.243 I load:   - 248044 ('<|endoftext|>')
+2026-12-18 19:42:05 [debug    ] [llama-server] 0.01.254.245 I load:   - 248046 ('<|im_end|>')
+2026-12-18 19:42:05 [debug    ] [llama-server] 0.01.254.246 I load:   - 248063 ('<|fim_pad|>')
+2026-12-18 19:42:05 [debug    ] [llama-server] 0.01.254.246 I load:   - 248064 ('<|repo_name|>')
+2026-12-18 19:42:05 [debug    ] [llama-server] 0.01.254.247 I load:   - 248065 ('<|file_sep|>')
+2026-12-18 19:42:05 [debug    ] [llama-server] 0.01.255.239 I load: special tokens cache size = 33
+2026-12-18 19:42:05 [debug    ] [llama-server] 0.01.329.874 I load: token to piece cache size = 1.7581 MB
+2026-12-18 19:42:05 [debug    ] [llama-server] 0.01.329.910 I print_info: arch                  = qwen4exp
+2026-12-18 19:42:05 [debug    ] [llama-server] 0.01.329.911 I print_info: vocab_only            = 0
+2026-12-18 19:42:05 [debug    ] [llama-server] 0.01.329.914 I print_info: no_alloc              = 0
+2026-12-18 19:42:05 [debug    ] [llama-server] 0.01.329.915 I print_info: n_ctx_train           = 1048576
+2026-12-18 19:42:05 [debug    ] [llama-server] 0.01.329.917 I print_info: n_embd_inp            = 2048
+2026-12-18 19:42:05 [debug    ] [llama-server] 0.01.329.918 I print_info: n_embd                = 2048
+2026-12-18 19:42:05 [debug    ] [llama-server] 0.01.329.920 I print_info: n_embd_out            = 8192
+2026-12-18 19:42:05 [debug    ] [llama-server] 0.01.329.921 I print_info: n_layer               = 40
+2026-12-18 19:42:05 [debug    ] [llama-server] 0.01.329.923 I print_info: n_layer_all           = 41
+2026-12-18 19:42:05 [debug    ] [llama-server] 0.01.329.954 I print_info: n_head                = 16
+2026-12-18 19:42:05 [debug    ] [llama-server] 0.01.329.959 I print_info: n_head_kv             = 2
+2026-12-18 19:42:05 [debug    ] [llama-server] 0.01.329.960 I print_info: n_rot                 = 64
+2026-12-18 19:42:05 [debug    ] [llama-server] 0.01.329.961 I print_info: n_swa                 = 0
+2026-12-18 19:42:05 [debug    ] [llama-server] 0.01.329.979 I print_info: is_swa_any            = 0
+2026-12-18 19:42:05 [debug    ] [llama-server] 0.01.329.981 I print_info: non_causal_type       = 0
+2026-12-18 19:42:05 [debug    ] [llama-server] 0.01.329.982 I print_info: n_embd_head_k         = 256
+2026-12-18 19:42:05 [debug    ] [llama-server] 0.01.329.982 I print_info: n_embd_head_v         = 256
+2026-12-18 19:42:05 [debug    ] [llama-server] 0.01.329.988 I print_info: n_gqa                 = 8
+2026-12-18 19:42:05 [debug    ] [llama-server] 0.01.329.998 I print_info: n_embd_k_gqa          = 512
+2026-12-18 19:42:05 [debug    ] [llama-server] 0.01.330.005 I print_info: n_embd_v_gqa          = 512
+2026-12-18 19:42:05 [debug    ] [llama-server] 0.01.330.008 I print_info: f_norm_eps            = 0.0e+00
+2026-12-18 19:42:05 [debug    ] [llama-server] 0.01.330.010 I print_info: f_norm_rms_eps        = 1.0e-06
+2026-12-18 19:42:05 [debug    ] [llama-server] 0.01.330.011 I print_info: f_clamp_kqv           = 0.0e+00
+2026-12-18 19:42:05 [debug    ] [llama-server] 0.01.330.011 I print_info: f_max_alibi_bias      = 0.0e+00
+2026-12-18 19:42:05 [debug    ] [llama-server] 0.01.330.012 I print_info: f_logit_scale         = 0.0e+00
+2026-12-18 19:42:05 [debug    ] [llama-server] 0.01.330.012 I print_info: f_attn_scale          = 0.0e+00
+2026-12-18 19:42:05 [debug    ] [llama-server] 0.01.330.013 I print_info: f_attn_value_scale    = 0.0000
+2026-12-18 19:42:05 [debug    ] [llama-server] 0.01.330.017 I print_info: n_ff                  = 0
+2026-12-18 19:42:05 [debug    ] [llama-server] 0.01.330.018 I print_info: n_expert              = 256
+2026-12-18 19:42:05 [debug    ] [llama-server] 0.01.330.019 I print_info: n_expert_used         = 8
+2026-12-18 19:42:05 [debug    ] [llama-server] 0.01.330.020 I print_info: n_expert_groups       = 0
+2026-12-18 19:42:05 [debug    ] [llama-server] 0.01.330.020 I print_info: n_group_used          = 0
+2026-12-18 19:42:05 [debug    ] [llama-server] 0.01.330.020 I print_info: causal attn           = 1
+2026-12-18 19:42:05 [debug    ] [llama-server] 0.01.330.021 I print_info: pooling type          = -1
+2026-12-18 19:42:05 [debug    ] [llama-server] 0.01.330.021 I print_info: rope type             = 40
+2026-12-18 19:42:05 [debug    ] [llama-server] 0.01.330.022 I print_info: rope scaling          = linear
+2026-12-18 19:42:05 [debug    ] [llama-server] 0.01.330.024 I print_info: freq_base_train       = 10000000.0
+2026-12-18 19:42:05 [debug    ] [llama-server] 0.01.330.025 I print_info: freq_scale_train      = 1
+2026-12-18 19:42:05 [debug    ] [llama-server] 0.01.330.025 I print_info: n_ctx_orig_yarn       = 1048576
+2026-12-18 19:42:05 [debug    ] [llama-server] 0.01.330.026 I print_info: rope_yarn_log_mul     = 0.0000
+2026-12-18 19:42:05 [debug    ] [llama-server] 0.01.330.026 I print_info: rope_finetuned        = unknown
+2026-12-18 19:42:05 [debug    ] [llama-server] 0.01.330.027 I print_info: mrope sections        = [11, 11, 10, 0]
+2026-12-18 19:42:05 [debug    ] [llama-server] 0.01.330.029 I print_info: model type            = 35B.A3B
+2026-12-18 19:42:05 [debug    ] [llama-server] 0.01.330.031 I print_info: model params          = 56.38 B
+2026-12-18 19:42:05 [debug    ] [llama-server] 0.01.330.031 I print_info: general.name          = Qwen4-35B-A3B
+2026-12-18 19:42:05 [debug    ] [llama-server] 0.01.330.038 I print_info: vocab type            = BPE
+2026-12-18 19:42:05 [debug    ] [llama-server] 0.01.330.040 I print_info: n_vocab               = 248320
+2026-12-18 19:42:05 [debug    ] [llama-server] 0.01.330.041 I print_info: n_merges              = 247587
+2026-12-18 19:42:05 [debug    ] [llama-server] 0.01.330.042 I print_info: BOS token             = 11 ','
+2026-12-18 19:42:05 [debug    ] [llama-server] 0.01.330.042 I print_info: EOS token             = 248046 '<|im_end|>'
+2026-12-18 19:42:05 [debug    ] [llama-server] 0.01.330.043 I print_info: EOT token             = 248046 '<|im_end|>'
+2026-12-18 19:42:05 [debug    ] [llama-server] 0.01.330.043 I print_info: PAD token             = 248044 '<|endoftext|>'
+2026-12-18 19:42:05 [debug    ] [llama-server] 0.01.330.044 I print_info: LF token              = 198 'Ċ'
+2026-12-18 19:42:05 [debug    ] [llama-server] 0.01.330.044 I print_info: FIM PRE token         = 248060 '<|fim_prefix|>'
+2026-12-18 19:42:05 [debug    ] [llama-server] 0.01.330.045 I print_info: FIM SUF token         = 248062 '<|fim_suffix|>'
+2026-12-18 19:42:05 [debug    ] [llama-server] 0.01.330.045 I print_info: FIM MID token         = 248061 '<|fim_middle|>'
+2026-12-18 19:42:05 [debug    ] [llama-server] 0.01.330.046 I print_info: FIM PAD token         = 248063 '<|fim_pad|>'
+2026-12-18 19:42:05 [debug    ] [llama-server] 0.01.330.046 I print_info: FIM REP token         = 248064 '<|repo_name|>'
+2026-12-18 19:42:05 [debug    ] [llama-server] 0.01.330.047 I print_info: FIM SEP token         = 248065 '<|file_sep|>'
+2026-12-18 19:42:05 [debug    ] [llama-server] 0.01.330.047 I print_info: EOG token             = 248044 '<|endoftext|>'
+2026-12-18 19:42:05 [debug    ] [llama-server] 0.01.330.048 I print_info: EOG token             = 248046 '<|im_end|>'
+2026-12-18 19:42:05 [debug    ] [llama-server] 0.01.330.049 I print_info: EOG token             = 248063 '<|fim_pad|>'
+2026-12-18 19:42:05 [debug    ] [llama-server] 0.01.330.049 I print_info: EOG token             = 248064 '<|repo_name|>'
+2026-12-18 19:42:05 [debug    ] [llama-server] 0.01.330.050 I print_info: EOG token             = 248065 '<|file_sep|>'
+2026-12-18 19:42:05 [debug    ] [llama-server] 0.01.330.050 I print_info: max token length      = 256
+2026-12-18 19:42:05 [debug    ] [llama-server] 0.01.330.058 I load_tensors: loading model tensors, this can take a while... (load_mode = none)
+2026-12-18 19:42:05 [debug    ] [llama-server] 0.01.582.207 I load_tensors: offloading output layer to GPU
+2026-12-18 19:42:05 [debug    ] [llama-server] 0.01.582.214 I load_tensors: offloading 40 repeating layers to GPU
+2026-12-18 19:42:05 [debug    ] [llama-server] 0.01.582.215 I load_tensors: offloaded 42/42 layers to GPU
+2026-12-18 19:42:05 [debug    ] [llama-server] 0.01.582.229 I load_tensors:          CPU model buffer size = 10986.57 MiB
+2026-12-18 19:42:05 [debug    ] [llama-server] 0.01.582.231 I load_tensors:        CUDA0 model buffer size = 19221.94 MiB
+2026-12-18 19:42:05 [debug    ] [llama-server] 0.01.582.232 I load_tensors:    CUDA_Host model buffer size =   333.44 MiB
+2026-12-18 19:42:32 [debug    ] [llama-server] 0.27.854.462 I cmn  common_init_: added <|endoftext|> logit bias = -inf
+2026-12-18 19:42:32 [debug    ] [llama-server] 0.27.854.472 I cmn  common_init_: added <|im_end|> logit bias = -inf
+2026-12-18 19:42:32 [debug    ] [llama-server] 0.27.854.474 I cmn  common_init_: added <|fim_pad|> logit bias = -inf
+2026-12-18 19:42:32 [debug    ] [llama-server] 0.27.854.475 I cmn  common_init_: added <|repo_name|> logit bias = -inf
+2026-12-18 19:42:32 [debug    ] [llama-server] 0.27.854.476 I cmn  common_init_: added <|file_sep|> logit bias = -inf
+2026-12-18 19:42:32 [debug    ] [llama-server] 0.27.854.699 I llama_context: constructing llama_context
+2026-12-18 19:42:32 [debug    ] [llama-server] 0.27.854.799 I llama_context: layer-major grow floor 512 MiB (vram-default, smallest device 24126 MiB)
+2026-12-18 19:42:32 [debug    ] [llama-server] 0.27.854.809 I llama_context: n_seq_max             = 1
+2026-12-18 19:42:32 [debug    ] [llama-server] 0.27.854.809 I llama_context: n_ctx                 = 262144
+2026-12-18 19:42:32 [debug    ] [llama-server] 0.27.854.810 I llama_context: n_ctx_seq             = 262144
+2026-12-18 19:42:32 [debug    ] [llama-server] 0.27.854.810 I llama_context: n_batch               = 2048
+2026-12-18 19:42:32 [debug    ] [llama-server] 0.27.854.810 I llama_context: n_ubatch              = 512
+2026-12-18 19:42:32 [debug    ] [llama-server] 0.27.854.811 I llama_context: causal_attn           = 1
+2026-12-18 19:42:32 [debug    ] [llama-server] 0.27.854.813 I llama_context: flash_attn            = enabled
+2026-12-18 19:42:32 [debug    ] [llama-server] 0.27.854.813 I llama_context: kv_unified            = false
+2026-12-18 19:42:32 [debug    ] [llama-server] 0.27.854.815 I llama_context: freq_base             = 10000000.0
+2026-12-18 19:42:32 [debug    ] [llama-server] 0.27.854.816 I llama_context: freq_scale            = 1
+2026-12-18 19:42:32 [debug    ] [llama-server] 0.27.854.817 I llama_context: n_rs_seq              = 4
+2026-12-18 19:42:32 [debug    ] [llama-server] 0.27.854.817 I llama_context: rs_replay             = true
+2026-12-18 19:42:32 [debug    ] [llama-server] 0.27.854.817 I llama_context: n_outputs_max         = 5
+2026-12-18 19:42:32 [debug    ] [llama-server] 0.27.854.818 I llama_context: n_outputs_max_per_seq = 5
+2026-12-18 19:42:32 [debug    ] [llama-server] 0.27.854.819 I llama_context: n_ctx_seq (262144) < n_ctx_train (1048576) -- the full capacity of the model will not be utilized
+2026-12-18 19:42:32 [debug    ] [llama-server] 0.27.856.470 I llama_context:  CUDA_Host  output buffer size =     0.95 MiB
+2026-12-18 19:42:32 [debug    ] [llama-server] 0.27.865.781 I llama_kv_cache:      CUDA0 KV buffer size =  1440.00 MiB
+2026-12-18 19:42:32 [debug    ] [llama-server] 0.27.865.801 I llama_kv_cache: size = 1440.00 MiB (262144 cells,  10 layers,  1/1 seqs), K (q4_0):  720.00 MiB, V (q4_0):  720.00 MiB
+2026-12-18 19:42:32 [debug    ] [llama-server] 0.27.865.807 I llama_kv_cache: n_rot_k = 256, n_embd_head_k_all = 256
+2026-12-18 19:42:32 [debug    ] [llama-server] 0.27.865.808 I llama_kv_cache: n_rot_v = 64, n_embd_head_k_all = 256
+2026-12-18 19:42:32 [debug    ] [llama-server] 0.27.866.179 I init_rotation:      CUDA0 rotation buffer size =     2.66 MiB
+2026-12-18 19:42:32 [debug    ] [llama-server] 0.27.868.464 I llama_memory_recurrent:      CUDA0 RS buffer size =    71.49 MiB
+2026-12-18 19:42:32 [debug    ] [llama-server] 0.27.868.487 I llama_memory_recurrent: size =   71.49 MiB (     1 cells,  40 layers,  1 seqs  4 rs_seq replay), R (f32):    7.50 MiB, S (f32):   63.55 MiB, P (f32):    0.44 MiB
+2026-12-18 19:42:32 [debug    ] [llama-server] 0.27.868.497 I operator(): creating indexer KV cache, size = 262144 cells, type = q4_0
+2026-12-18 19:42:32 [debug    ] [llama-server] 0.27.876.069 I llama_kv_cache:      CUDA0 KV buffer size =   360.00 MiB
+2026-12-18 19:42:32 [debug    ] [llama-server] 0.27.876.078 I llama_kv_cache: size =  360.00 MiB (262144 cells,  10 layers,  1/1 seqs), K (q4_0):  360.00 MiB, V (q4_0):    0.00 MiB
+2026-12-18 19:42:32 [debug    ] [llama-server] 0.27.876.082 I llama_kv_cache: n_rot_k = 256, n_embd_head_k_all = 256
+2026-12-18 19:42:32 [debug    ] [llama-server] 0.27.876.082 I llama_kv_cache: n_rot_v = 0, n_embd_head_k_all = 0
+2026-12-18 19:42:32 [debug    ] [llama-server] 0.27.876.329 I init_rotation:      CUDA0 rotation buffer size =     2.50 MiB
+2026-12-18 19:42:32 [debug    ] [llama-server] 0.27.877.838 I sched_reserve: reserving ...
+2026-12-18 19:42:32 [debug    ] [llama-server] 0.27.888.719 I resolve_fused_ops: Flash Attention over K/V rows enabled
+2026-12-18 19:42:32 [debug    ] [llama-server] 0.27.888.725 I resolve_fused_ops: resolving fused DeepSeek V4 HC support:
+2026-12-18 19:42:32 [debug    ] [llama-server] 0.27.895.782 I resolve_fused_ops: fused DeepSeek V4 HC pre enabled
+2026-12-18 19:42:32 [debug    ] [llama-server] 0.27.905.089 I resolve_fused_ops: fused DeepSeek V4 HC comb enabled
+2026-12-18 19:42:32 [debug    ] [llama-server] 0.27.913.725 I resolve_fused_ops: fused DeepSeek V4 HC post enabled
+2026-12-18 19:42:32 [debug    ] [llama-server] 0.27.913.731 I resolve_fused_ops: resolving fused top-k mask support:
+2026-12-18 19:42:32 [debug    ] [llama-server] 0.27.920.936 I resolve_fused_ops: fused top-k mask enabled
+2026-12-18 19:42:32 [debug    ] [llama-server] 0.27.929.115 I resolve_fused_ops: direct depthwise conv enabled
+2026-12-18 19:42:32 [debug    ] [llama-server] 0.28.004.740 I sched_reserve:      CUDA0 compute buffer size =   664.92 MiB
+2026-12-18 19:42:32 [debug    ] [llama-server] 0.28.004.749 I sched_reserve:  CUDA_Host compute buffer size =    87.88 MiB
+2026-12-18 19:42:32 [debug    ] [llama-server] 0.28.004.754 I sched_reserve: graph: nodes = 6883, splits = 2, input objects = 6, input tensors = 20
+2026-12-18 19:42:32 [debug    ] [llama-server] 0.28.004.760 I sched_reserve: reserve took 126.91 ms, sched copies = 1
+2026-12-18 19:42:32 [debug    ] [llama-server] 0.28.005.457 I cmn          init: llama threadpool init, n_threads = 6
+2026-12-18 19:42:32 [debug    ] [llama-server] 0.28.005.500 I cmn  common_init_: warming up the model with an empty run - please wait ... (--no-warmup to disable)
+2026-12-18 19:42:32 [debug    ] [llama-server] 0.28.249.815 I hc mix: the previous block's hc_post computed in the mixer launch (GGML_CUDA_HC_MIX_POST=0 off)
+2026-12-18 19:42:32 [debug    ] [llama-server] 0.28.249.822 I hc mix: hyper-connection mixer in one launch (1 tokens, 82 blocks, 64032 B shared; GGML_CUDA_HC_MIX=0 off)
+2026-12-18 19:42:32 [debug    ] [llama-server] 0.28.256.795 I common_speculative_init_result: creating MTP draft context against the target model '/exdata/dev/tmp/qwen4-benchmark/models/UD-IQ4_XS/Qwen4-35B-A3B-UD-IQ4_XS-00001-of-00002.gguf'
+2026-12-18 19:42:32 [debug    ] [llama-server] 0.28.256.849 I llama_context: constructing llama_context
+2026-12-18 19:42:32 [debug    ] [llama-server] 0.28.256.951 I llama_context: layer-major grow floor 512 MiB (vram-default, smallest device 24126 MiB)
+2026-12-18 19:42:32 [debug    ] [llama-server] 0.28.256.965 I llama_context: n_seq_max             = 1
+2026-12-18 19:42:32 [debug    ] [llama-server] 0.28.256.966 I llama_context: n_ctx                 = 262144
+2026-12-18 19:42:32 [debug    ] [llama-server] 0.28.256.966 I llama_context: n_ctx_seq             = 262144
+2026-12-18 19:42:32 [debug    ] [llama-server] 0.28.256.967 I llama_context: n_batch               = 2048
+2026-12-18 19:42:32 [debug    ] [llama-server] 0.28.256.967 I llama_context: n_ubatch              = 512
+2026-12-18 19:42:32 [debug    ] [llama-server] 0.28.256.968 I llama_context: causal_attn           = 1
+2026-12-18 19:42:32 [debug    ] [llama-server] 0.28.256.969 I llama_context: flash_attn            = enabled
+2026-12-18 19:42:32 [debug    ] [llama-server] 0.28.256.970 I llama_context: kv_unified            = false
+2026-12-18 19:42:32 [debug    ] [llama-server] 0.28.256.972 I llama_context: freq_base             = 10000000.0
+2026-12-18 19:42:32 [debug    ] [llama-server] 0.28.256.975 I llama_context: freq_scale            = 1
+2026-12-18 19:42:32 [debug    ] [llama-server] 0.28.256.977 I llama_context: n_rs_seq              = 0
+2026-12-18 19:42:32 [debug    ] [llama-server] 0.28.256.977 I llama_context: rs_replay             = false
+2026-12-18 19:42:32 [debug    ] [llama-server] 0.28.256.978 I llama_context: n_outputs_max         = 1
+2026-12-18 19:42:32 [debug    ] [llama-server] 0.28.256.978 I llama_context: n_outputs_max_per_seq = 1
+2026-12-18 19:42:32 [debug    ] [llama-server] 0.28.256.979 I llama_context: n_ctx_seq (262144) < n_ctx_train (1048576) -- the full capacity of the model will not be utilized
+2026-12-18 19:42:32 [debug    ] [llama-server] 0.28.258.926 I llama_context:  CUDA_Host  output buffer size =     0.95 MiB
+2026-12-18 19:42:32 [debug    ] [llama-server] 0.28.269.863 I llama_kv_cache:      CUDA0 KV buffer size =   512.00 MiB
+2026-12-18 19:42:32 [debug    ] [llama-server] 0.28.269.873 I llama_kv_cache: size =  512.00 MiB (262144 cells,   1 layers,  1/1 seqs), K (f16):  256.00 MiB, V (f16):  256.00 MiB
+2026-12-18 19:42:32 [debug    ] [llama-server] 0.28.269.877 I llama_kv_cache: n_rot_k = 0, n_embd_head_k_all = 256
+2026-12-18 19:42:32 [debug    ] [llama-server] 0.28.269.877 I llama_kv_cache: n_rot_v = 0, n_embd_head_k_all = 256
+2026-12-18 19:42:32 [debug    ] [llama-server] 0.28.269.895 I llama_memory_recurrent: size =    0.00 MiB (     1 cells,  40 layers,  1 seqs  0 rs_seq), R (f32):    0.00 MiB, S (f32):    0.00 MiB, P (f32):    0.00 MiB
+2026-12-18 19:42:32 [debug    ] [llama-server] 0.28.269.928 I operator(): creating indexer KV cache, size = 262144 cells, type = f16
+2026-12-18 19:42:32 [debug    ] [llama-server] 0.28.281.469 I llama_kv_cache:      CUDA0 KV buffer size =   128.00 MiB
+2026-12-18 19:42:32 [debug    ] [llama-server] 0.28.281.480 I llama_kv_cache: size =  128.00 MiB (262144 cells,   1 layers,  1/1 seqs), K (f16):  128.00 MiB, V (f16):    0.00 MiB
+2026-12-18 19:42:32 [debug    ] [llama-server] 0.28.281.484 I llama_kv_cache: n_rot_k = 0, n_embd_head_k_all = 256
+2026-12-18 19:42:32 [debug    ] [llama-server] 0.28.281.485 I llama_kv_cache: n_rot_v = 0, n_embd_head_k_all = 0
+2026-12-18 19:42:32 [debug    ] [llama-server] 0.28.281.502 I sched_reserve: reserving ...
+2026-12-18 19:42:33 [debug    ] [llama-server] 0.28.783.600 I init_draft_head: MTP draft head restricted to 98304 of 248320 tokens, 157.5 MiB on CUDA0 (LLAMA_MTP_DRAFT_VOCAB=0: full head)
+2026-12-18 19:42:33 [debug    ] [llama-server] 0.28.784.007 I resolve_fused_ops: Flash Attention over K/V rows enabled
+2026-12-18 19:42:33 [debug    ] [llama-server] 0.28.784.010 I resolve_fused_ops: resolving fused DeepSeek V4 HC support:
+2026-12-18 19:42:33 [debug    ] [llama-server] 0.28.784.430 I resolve_fused_ops: fused DeepSeek V4 HC pre enabled
+2026-12-18 19:42:33 [debug    ] [llama-server] 0.28.784.711 I resolve_fused_ops: fused DeepSeek V4 HC comb enabled
+2026-12-18 19:42:33 [debug    ] [llama-server] 0.28.784.955 I resolve_fused_ops: fused DeepSeek V4 HC post enabled
+2026-12-18 19:42:33 [debug    ] [llama-server] 0.28.784.956 I resolve_fused_ops: resolving fused top-k mask support:
+2026-12-18 19:42:33 [debug    ] [llama-server] 0.28.785.180 I resolve_fused_ops: fused top-k mask enabled
+2026-12-18 19:42:33 [debug    ] [llama-server] 0.28.785.499 I resolve_fused_ops: direct depthwise conv enabled
+2026-12-18 19:42:33 [debug    ] [llama-server] 0.28.830.332 I sched_reserve:      CUDA0 compute buffer size =   285.04 MiB
+2026-12-18 19:42:33 [debug    ] [llama-server] 0.28.830.340 I sched_reserve:  CUDA_Host compute buffer size =    87.84 MiB
+2026-12-18 19:42:33 [debug    ] [llama-server] 0.28.830.343 I sched_reserve: graph: nodes = 174, splits = 2, input objects = 5, input tensors = 14
+2026-12-18 19:42:33 [debug    ] [llama-server] 0.28.830.345 I sched_reserve: reserve took 548.84 ms, sched copies = 1
+2026-12-18 19:42:33 [debug    ] [llama-server] 0.28.830.602 I set_logits_topk: k = 136 -> 136
+2026-12-18 19:42:33 [debug    ] [llama-server] 0.28.830.610 I cmn  common_conte: the context supports bounded partial sequence removal
+2026-12-18 19:42:33 [debug    ] [llama-server] 0.28.830.613 I srv    load_model: initializing, n_slots = 1, n_ctx_slot = 262144, kv_unified = 'false'
+2026-12-18 19:42:33 [debug    ] [llama-server] 0.28.830.650 I spec common_specu: adding speculative implementation 'draft-mtp'
+2026-12-18 19:42:33 [debug    ] [llama-server] 0.28.830.653 I spec common_specu: - n_max=4, n_min=0, p_min=0.00, n_embd=8192, backend_sampling=1
+2026-12-18 19:42:33 [debug    ] [llama-server] 0.28.830.656 I spec common_specu: - gpu_layers=-1, cache_k=f16, cache_v=f16, ctx_tgt=yes, ctx_dft=yes, devices=[default]
+2026-12-18 19:42:33 [debug    ] [llama-server] 0.28.830.994 I h_nextn_dev_alloc:      CUDA0 h_nextn buffer size =    64.03 MiB
+2026-12-18 19:42:33 [debug    ] [llama-server] 0.28.831.003 I spec common_specu: - target h rows on the device: yes
+2026-12-18 19:42:33 [debug    ] [llama-server] 0.28.835.276 I sched_reserve: reserving ...
+2026-12-18 19:42:33 [debug    ] [llama-server] 0.28.914.480 I sched_reserve:      CUDA0 compute buffer size =   285.04 MiB
+2026-12-18 19:42:33 [debug    ] [llama-server] 0.28.914.489 I sched_reserve:  CUDA_Host compute buffer size =    87.84 MiB
+2026-12-18 19:42:33 [debug    ] [llama-server] 0.28.914.492 I sched_reserve: graph: nodes = 180, splits = 2, input objects = 6, input tensors = 14
+2026-12-18 19:42:33 [debug    ] [llama-server] 0.28.914.494 I sched_reserve: reserve took 79.21 ms, sched copies = 1
+2026-12-18 19:42:33 [debug    ] [llama-server] 0.28.919.610 I ggml_cuda_mixer_stream_plan: 1 attention regions split from their indexer in a graph of 165 nodes
+2026-12-18 19:42:33 [debug    ] [llama-server] 0.28.929.982 I operator(): the attention projections run on a second stream beside the indexer (GGML_CUDA_DISABLE_MIXER_STREAM=1 off)
+2026-12-18 19:42:33 [debug    ] [llama-server] 0.28.944.173 I srv    load_model: speculative decoding context initialized
+2026-12-18 19:42:33 [debug    ] [llama-server] 0.28.944.188 I slot   load_model: id  0 | task -1 | new slot, n_ctx = 262144
+2026-12-18 19:42:33 [debug    ] [llama-server] 0.28.944.305 I sched_reserve: reserving ...
+2026-12-18 19:42:33 [debug    ] [llama-server] 0.29.066.235 I sched_reserve:      CUDA0 compute buffer size =   664.93 MiB
+2026-12-18 19:42:33 [debug    ] [llama-server] 0.29.066.247 I sched_reserve:  CUDA_Host compute buffer size =    87.88 MiB
+2026-12-18 19:42:33 [debug    ] [llama-server] 0.29.066.256 I sched_reserve: graph (pp bs=512, tg bs=1): nodes = 6899 / 6903, splits = 2 / 2, input objects = 8 / 8, input tensors = 21 / 21
+2026-12-18 19:42:33 [debug    ] [llama-server] 0.29.066.260 I sched_reserve: reserve took 121.95 ms, sched copies = 1
+2026-12-18 19:42:33 [debug    ] [llama-server] 0.29.066.269 I srv    load_model: device argmax attached and parked on 1 slot(s), scheduler reserve 122.0 ms
+2026-12-18 19:42:33 [debug    ] [llama-server] 0.29.066.333 I srv    load_model: prompt cache is enabled, size limit: 8192 MiB
+2026-12-18 19:42:33 [debug    ] [llama-server] 0.29.066.337 I srv    load_model: use `--cache-ram 0` to disable the prompt cache
+2026-12-18 19:42:33 [debug    ] [llama-server] 0.29.066.337 I srv    load_model: for more info see https://github.com/ggml-org/llama.cpp/pull/16391
+2026-12-18 19:42:33 [debug    ] [llama-server] 0.29.066.338 I srv    load_model: context checkpoints enabled, max = 32, min spacing = 8192
+2026-12-18 19:42:33 [debug    ] [llama-server] 0.29.066.366 I srv          init: idle slots will be saved to prompt cache upon starting a new task
+2026-12-18 19:42:33 [debug    ] [llama-server] 0.29.075.425 I srv          init: init: chat template, example_format: '<|im_start|>system
+2026-12-18 19:42:33 [debug    ] [llama-server] Reasoning effort is set to high.<|im_end|>
+2026-12-18 19:42:33 [debug    ] [llama-server] <|im_start|>system
+2026-12-18 19:42:33 [debug    ] [llama-server] You are a helpful assistant<|im_end|>
+2026-12-18 19:42:33 [debug    ] [llama-server] <|im_start|>user
+2026-12-18 19:42:33 [debug    ] [llama-server] Hello<|im_end|>
+2026-12-18 19:42:33 [debug    ] [llama-server] <|im_start|>assistant
+2026-12-18 19:42:33 [debug    ] [llama-server] <think></think>Hi there<|im_end|>
+2026-12-18 19:42:33 [debug    ] [llama-server] <|im_start|>user
+2026-12-18 19:42:33 [debug    ] [llama-server] How are you?<|im_end|>
+2026-12-18 19:42:33 [debug    ] [llama-server] <|im_start|>assistant
+2026-12-18 19:42:33 [debug    ] [llama-server] <think>'
+2026-12-18 19:42:33 [debug    ] [llama-server] 0.29.076.200 I srv          init: init: chat template, thinking = 1
+2026-12-18 19:42:33 [debug    ] [llama-server] 0.29.076.247 I srv          init: preserve_reasoning kwarg: true
+2026-12-18 19:42:33 [info     ] [llama-server] 0.29.076.250 W srv          init: chat template supports preserving reasoning, it is enabled by default (may use more tokens, disable via --no-reasoning-preserve)
+2026-12-18 19:42:33 [info     ] [llama-server] 0.29.076.327 I srv  server_run_i: model loaded
+2026-12-18 19:42:33 [debug    ] [llama-server] 0.29.076.670 I srv  server_on_li: listening on http://127.0.0.1:53203
+2026-12-18 19:42:33 [debug    ] [llama-server] 0.29.076.761 I srv  update_slots: all slots are idle
+2026-12-18 19:42:33 [info     ] llama-server ready on port 53203 for model 'Qwen4-35B-A3B-UD-IQ4_XS-00001-of-00002'
+load True 32.54662883002311
+effective [['/exdata/dev/tmp/qwen4-benchmark/home/.unsloth/llama.cpp/llama-server', '-m', '/exdata/dev/tmp/qwen4-benchmark/models/UD-IQ4_XS/Qwen4-35B-A3B-UD-IQ4_XS-00001-of-00002.gguf', '--port', '53203', '--parallel', '1', '--flash-attn', 'on', '--no-context-shift', '-c', '262144', '--video-fps', '1', '--video-timestamp-interval', '2000', '--alias', 'Qwen4-35B-A3B-UD-IQ4_XS-00001-of-00002', '-ngl', '-1', '--fit', 'off', '--metrics', '--slot-save-path', '/exdata/dev/tmp/qwen4-benchmark/home/.unsloth/studio/cache/llama-slots', '--jinja', '--verbosity', '4', '--cache-type-k', 'q4_0', '--cache-type-v', 'q4_0', '--spec-type', 'draft-mtp', '--spec-draft-n-max', '4', '--spec-draft-sampling', 'probabilistic', '--reasoning', 'on', '--chat-template-kwargs', '{"preserve_thinking": true}', '--api-key-file', '/exdata/dev/tmp/qwen4-benchmark/home/.unsloth/studio/auth/llama_api_key_0f643fcdd2e9cf28', '--load-mode', 'none', '--lazy-mode', 'off', '--no-mmproj-auto']]
+2026-12-18 19:42:33 [debug    ] [llama-server] 0.29.547.096 I srv  server_strea: conv_id= (empty=1)
+2026-12-18 19:42:33 [debug    ] [llama-server] 0.29.599.142 I slot       select: id  0 | task -1 |  - skipping, slot is empty
+2026-12-18 19:42:33 [debug    ] [llama-server] 0.29.599.154 I slot       select: id  0 | task -1 | selected slot by LRU, n_tokens = 0, t_last = -1
+2026-12-18 19:42:33 [debug    ] [llama-server] 0.29.599.160 I srv  update_promp: updating prompt cache
+2026-12-18 19:42:33 [debug    ] [llama-server] 0.29.599.172 I srv   find_better:  - looking for better prompt, base f_keep = -1.000, f_sim = 0.000
+2026-12-18 19:42:33 [debug    ] [llama-server] 0.29.599.183 I srv        update:  - cache state: 0 prompts, 0.000 MiB (limits: 8192.000 MiB, 262144 tokens, 8589934592 est)
+2026-12-18 19:42:33 [debug    ] [llama-server] 0.29.599.186 I srv  update_promp: prompt cache update took 0.02 ms
+2026-12-18 19:42:33 [debug    ] [llama-server] 0.29.599.595 I slot launch_slot_: id  0 | task -1 | sampler chain: logits -> ?penalties -> ?dry -> ?top-n-sigma -> top-k -> ?typical -> top-p -> ?min-p -> ?xtc -> temp-ext -> greedy
+2026-12-18 19:42:33 [debug    ] [llama-server] 0.29.599.617 I slot launch_slot_: id  0 | task -1 | sampler params:
+2026-12-18 19:42:33 [debug    ] [llama-server] 	repeat_last_n = 64, repeat_penalty = 1.000, frequency_penalty = 0.000, presence_penalty = 0.000
+2026-12-18 19:42:33 [debug    ] [llama-server] 	dry_multiplier = 0.000, dry_base = 1.750, dry_allowed_length = 2, dry_penalty_last_n = 64
+2026-12-18 19:42:33 [debug    ] [llama-server] 	top_k = 20, top_p = 0.950, min_p = 0.000, xtc_probability = 0.000, xtc_threshold = 0.100, typical_p = 1.000, top_n_sigma = -1.000, temp = 0.000
+2026-12-18 19:42:33 [debug    ] [llama-server] 	mirostat = 0, mirostat_lr = 0.100, mirostat_ent = 5.000, adaptive_target = -1.000, adaptive_decay = 0.900
+2026-12-18 19:42:33 [debug    ] [llama-server] 0.29.599.625 I slot launch_slot_: id  0 | task 0 | processing task, is_child = 0
+2026-12-18 19:42:33 [debug    ] [llama-server] 0.29.599.662 I slot   operator(): id  0 | task 0 | new prompt, n_ctx_slot = 262144, n_keep = 0, task.n_tokens = 131072
+2026-12-18 19:42:33 [debug    ] [llama-server] 0.29.599.679 I slot   operator(): id  0 | task 0 | cached n_tokens = 0, memory_seq_rm [0, end)
+2026-12-18 19:42:33 [debug    ] [llama-server] 0.29.649.298 I apply: k-pool scratch reuse engaged, 262144 tags kept across batches (LLAMA_QSA_KPOOL_REUSE=0 turns it off)
+2026-12-18 19:42:33 [debug    ] [llama-server] 0.29.695.540 I operator(): GGML_CUDA_MMQ_FIXUP_FAST=1, per-tile J-chunked stream-K MMQ fixup enabled
+2026-12-18 19:42:33 [debug    ] [llama-server] 0.29.714.301 I ggml_cuda_try_fuse_hc_prompt: fusing the prompt hyper-connection post, norm and q8_1 quantization (GGML_CUDA_HC_PROMPT_FUSE=1)
+2026-12-18 19:42:34 [debug    ] [llama-server] 0.29.880.077 I ggml_cuda: MMQ MoE tiles at 2 blocks per SM (GGML_CUDA_MMQ_MOE_OCC=0 disables)
+2026-12-18 19:42:34 [debug    ] [llama-server] 0.30.068.711 I sched_graph_realloc: graph reallocation: nodes = 7239 (changed = 0), splits = 2, n_same = 1, n_diff = 0
+2026-12-18 19:42:34 [debug    ] [llama-server] 0.30.191.306 I sched_graph_realloc: graph reallocation: nodes = 7239 (changed = 0), splits = 2, n_same = 2, n_diff = 0
+2026-12-18 19:42:34 [debug    ] [llama-server] 0.30.327.149 I sched_graph_realloc: graph reallocation: nodes = 7239 (changed = 0), splits = 2, n_same = 3, n_diff = 0
+2026-12-18 19:42:34 [debug    ] [llama-server] 0.30.459.151 I apply: k-pool scratch reuse engaged, 262144 tags kept across batches (LLAMA_QSA_KPOOL_REUSE=0 turns it off)
+2026-12-18 19:42:34 [debug    ] [llama-server] 0.30.459.588 I graph_mtp: MTP ubatch without outputs (graph 1): the block stops after its K/V writes (LLAMA_MTP_KV_ONLY=0 off)
+2026-12-18 19:42:34 [debug    ] [llama-server] 0.30.495.537 I graph_mtp: MTP ubatch without outputs (graph 2): the block stops after its K/V writes (LLAMA_MTP_KV_ONLY=0 off)
+2026-12-18 19:42:34 [debug    ] [llama-server] 0.30.495.655 I sched_graph_realloc: graph reallocation: nodes = 91 (changed = 0), splits = 2, n_same = 1, n_diff = 0
+2026-12-18 19:42:34 [debug    ] [llama-server] 0.30.499.649 I sched_graph_realloc: graph reallocation: nodes = 91 (changed = 0), splits = 2, n_same = 2, n_diff = 0
+2026-12-18 19:42:34 [debug    ] [llama-server] 0.30.504.003 I graph_mtp: MTP ubatch without outputs (graph 4): the block stops after its K/V writes (LLAMA_MTP_KV_ONLY=0 off)
+2026-12-18 19:42:34 [debug    ] [llama-server] 0.30.504.117 I sched_graph_realloc: graph reallocation: nodes = 91 (changed = 0), splits = 2, n_same = 3, n_diff = 0
+2026-12-18 19:42:34 [debug    ] [llama-server] 0.30.509.518 I slot   operator(): id  0 | task 0 | cached n_tokens = 2048, memory_seq_rm [2048, end)
+2026-12-18 19:42:34 [debug    ] [llama-server] 0.30.644.099 I sched_graph_realloc: graph reallocation: nodes = 7363 (changed = 0), splits = 2, n_same = 4, n_diff = 0
+2026-12-18 19:42:35 [debug    ] [llama-server] 0.30.764.636 I sched_graph_realloc: graph reallocation: nodes = 7363 (changed = 0), splits = 2, n_same = 5, n_diff = 0
+2026-12-18 19:42:35 [debug    ] [llama-server] 0.30.885.360 I sched_graph_realloc: graph reallocation: nodes = 7363 (changed = 0), splits = 2, n_same = 6, n_diff = 0
+2026-12-18 19:42:35 [debug    ] [llama-server] 0.31.041.298 I sched_graph_realloc: graph reallocation: nodes = 87 (changed = 0), splits = 2, n_same = 4, n_diff = 0
+2026-12-18 19:42:35 [debug    ] [llama-server] 0.31.044.753 I sched_graph_realloc: graph reallocation: nodes = 87 (changed = 0), splits = 2, n_same = 5, n_diff = 0
+2026-12-18 19:42:35 [debug    ] [llama-server] 0.31.048.222 I graph_mtp: MTP ubatch without outputs (graph 8): the block stops after its K/V writes (LLAMA_MTP_KV_ONLY=0 off)
+2026-12-18 19:42:35 [debug    ] [llama-server] 0.31.048.300 I sched_graph_realloc: graph reallocation: nodes = 87 (changed = 0), splits = 2, n_same = 6, n_diff = 0
+2026-12-18 19:42:35 [debug    ] [llama-server] 0.31.051.720 I slot   operator(): id  0 | task 0 | cached n_tokens = 4096, memory_seq_rm [4096, end)
+2026-12-18 19:42:35 [debug    ] [llama-server] 0.31.061.890 I sched_graph_realloc: graph reallocation: nodes = 7363 (changed = 0), splits = 2, n_same = 7, n_diff = 0
+2026-12-18 19:42:35 [debug    ] [llama-server] 0.31.153.491 I sched_graph_realloc: graph reallocation: nodes = 7363 (changed = 0), splits = 2, n_same = 8, n_diff = 0
+2026-12-18 19:42:35 [debug    ] [llama-server] 0.31.275.977 I sched_graph_realloc: graph reallocation: nodes = 7363 (changed = 0), splits = 2, n_same = 9, n_diff = 0
+2026-12-18 19:42:35 [debug    ] [llama-server] 0.31.401.440 I sched_graph_realloc: graph reallocation: nodes = 7363 (changed = 0), splits = 2, n_same = 10, n_diff = 0
+2026-12-18 19:42:35 [debug    ] [llama-server] 0.31.522.652 I sched_graph_realloc: graph reallocation: nodes = 87 (changed = 0), splits = 2, n_same = 7, n_diff = 0
+2026-12-18 19:42:35 [debug    ] [llama-server] 0.31.558.985 I sched_graph_realloc: graph reallocation: nodes = 87 (changed = 0), splits = 2, n_same = 8, n_diff = 0
+2026-12-18 19:42:35 [debug    ] [llama-server] 0.31.562.650 I sched_graph_realloc: graph reallocation: nodes = 87 (changed = 0), splits = 2, n_same = 9, n_diff = 0
+2026-12-18 19:42:35 [debug    ] [llama-server] 0.31.566.344 I sched_graph_realloc: graph reallocation: nodes = 87 (changed = 0), splits = 2, n_same = 10, n_diff = 0
+2026-12-18 19:42:35 [debug    ] [llama-server] 0.31.569.697 I slot   operator(): id  0 | task 0 | cached n_tokens = 6144, memory_seq_rm [6144, end)
+2026-12-18 19:42:35 [debug    ] [llama-server] 0.31.581.188 I sched_graph_realloc: graph reallocation: nodes = 7363 (changed = 0), splits = 2, n_same = 11, n_diff = 0
+2026-12-18 19:42:35 [debug    ] [llama-server] 0.31.676.662 I sched_graph_realloc: graph reallocation: nodes = 7363 (changed = 0), splits = 2, n_same = 12, n_diff = 0
+2026-12-18 19:42:36 [debug    ] [llama-server] 0.31.802.215 I sched_graph_realloc: graph reallocation: nodes = 7363 (changed = 0), splits = 2, n_same = 13, n_diff = 0
+2026-12-18 19:42:36 [debug    ] [llama-server] 0.31.928.860 I sched_graph_realloc: graph reallocation: nodes = 7363 (changed = 0), splits = 2, n_same = 14, n_diff = 0
+2026-12-18 19:42:36 [debug    ] [llama-server] 0.31.980.931 I ggml_cuda_top_k_indexer: indexer top-k: multi-block radix select in five launches (512 rows of 2112; GGML_CUDA_TOPK_INDEXER_FUSED=0: off)
+2026-12-18 19:42:36 [debug    ] [llama-server] 0.32.050.849 I sched_graph_realloc: graph reallocation: nodes = 87 (changed = 0), splits = 2, n_same = 11, n_diff = 0
+2026-12-18 19:42:36 [debug    ] [llama-server] 0.32.088.996 I sched_graph_realloc: graph reallocation: nodes = 87 (changed = 0), splits = 2, n_same = 12, n_diff = 0
+2026-12-18 19:42:36 [debug    ] [llama-server] 0.32.092.368 I sched_graph_realloc: graph reallocation: nodes = 87 (changed = 0), splits = 2, n_same = 13, n_diff = 0
+2026-12-18 19:42:36 [debug    ] [llama-server] 0.32.095.840 I graph_mtp: MTP ubatch without outputs (graph 16): the block stops after its K/V writes (LLAMA_MTP_KV_ONLY=0 off)
+2026-12-18 19:42:36 [debug    ] [llama-server] 0.32.095.908 I sched_graph_realloc: graph reallocation: nodes = 87 (changed = 0), splits = 2, n_same = 14, n_diff = 0
+2026-12-18 19:42:36 [debug    ] [llama-server] 0.32.099.384 I slot   operator(): id  0 | task 0 | cached n_tokens = 8192, memory_seq_rm [8192, end)
+2026-12-18 19:42:36 [debug    ] [llama-server] 0.32.107.774 I sched_graph_realloc: graph reallocation: nodes = 7363 (changed = 0), splits = 2, n_same = 15, n_diff = 0
+2026-12-18 19:42:36 [debug    ] [llama-server] 0.32.201.183 I sched_graph_realloc: graph reallocation: nodes = 7363 (changed = 0), splits = 2, n_same = 16, n_diff = 0
+2026-12-18 19:42:36 [debug    ] [llama-server] 0.32.329.052 I sched_graph_realloc: graph reallocation: nodes = 7363 (changed = 0), splits = 2, n_same = 17, n_diff = 0
+2026-12-18 19:42:36 [debug    ] [llama-server] 0.32.457.041 I sched_graph_realloc: graph reallocation: nodes = 7363 (changed = 0), splits = 2, n_same = 18, n_diff = 0
+2026-12-18 19:42:36 [debug    ] [llama-server] 0.32.579.350 I sched_graph_realloc: graph reallocation: nodes = 87 (changed = 0), splits = 2, n_same = 15, n_diff = 0
+2026-12-18 19:42:36 [debug    ] [llama-server] 0.32.617.439 I sched_graph_realloc: graph reallocation: nodes = 87 (changed = 0), splits = 2, n_same = 16, n_diff = 0
+2026-12-18 19:42:36 [debug    ] [llama-server] 0.32.621.289 I sched_graph_realloc: graph reallocation: nodes = 87 (changed = 0), splits = 2, n_same = 17, n_diff = 0
+2026-12-18 19:42:36 [debug    ] [llama-server] 0.32.625.173 I sched_graph_realloc: graph reallocation: nodes = 87 (changed = 0), splits = 2, n_same = 18, n_diff = 0
+2026-12-18 19:42:36 [debug    ] [llama-server] 0.32.628.419 I slot print_timing: id  0 | task 0 | prompt processing, n_tokens =  10240, progress = 0.08, t =   3.03 s / 3380.98 tokens per second
+2026-12-18 19:42:36 [debug    ] [llama-server] 0.32.628.426 I slot   operator(): id  0 | task 0 | cached n_tokens = 10240, memory_seq_rm [10240, end)
+2026-12-18 19:42:36 [debug    ] [llama-server] 0.32.639.134 I sched_graph_realloc: graph reallocation: nodes = 7363 (changed = 0), splits = 2, n_same = 19, n_diff = 0
+2026-12-18 19:42:36 [debug    ] [llama-server] 0.32.734.264 I sched_graph_realloc: graph reallocation: nodes = 7363 (changed = 0), splits = 2, n_same = 20, n_diff = 0
+2026-12-18 19:42:37 [debug    ] [llama-server] 0.32.860.713 I sched_graph_realloc: graph reallocation: nodes = 7363 (changed = 0), splits = 2, n_same = 21, n_diff = 0
+2026-12-18 19:42:37 [debug    ] [llama-server] 0.32.987.171 I sched_graph_realloc: graph reallocation: nodes = 7363 (changed = 0), splits = 2, n_same = 22, n_diff = 0
+2026-12-18 19:42:37 [debug    ] [llama-server] 0.33.112.119 I sched_graph_realloc: graph reallocation: nodes = 87 (changed = 0), splits = 2, n_same = 19, n_diff = 0
+2026-12-18 19:42:37 [debug    ] [llama-server] 0.33.151.088 I sched_graph_realloc: graph reallocation: nodes = 87 (changed = 0), splits = 2, n_same = 20, n_diff = 0
+2026-12-18 19:42:37 [debug    ] [llama-server] 0.33.154.738 I sched_graph_realloc: graph reallocation: nodes = 87 (changed = 0), splits = 2, n_same = 21, n_diff = 0
+2026-12-18 19:42:37 [debug    ] [llama-server] 0.33.158.394 I sched_graph_realloc: graph reallocation: nodes = 87 (changed = 0), splits = 2, n_same = 22, n_diff = 0
+2026-12-18 19:42:37 [debug    ] [llama-server] 0.33.161.559 I slot print_timing: id  0 | task 0 | prompt processing, n_tokens =  12288, progress = 0.09, t =   3.56 s / 3449.88 tokens per second
+2026-12-18 19:42:37 [debug    ] [llama-server] 0.33.161.562 I slot   operator(): id  0 | task 0 | cached n_tokens = 12288, memory_seq_rm [12288, end)
+2026-12-18 19:42:37 [debug    ] [llama-server] 0.33.169.373 I sched_graph_realloc: graph reallocation: nodes = 7363 (changed = 0), splits = 2, n_same = 23, n_diff = 0
+2026-12-18 19:42:37 [debug    ] [llama-server] 0.33.261.605 I sched_graph_realloc: graph reallocation: nodes = 7363 (changed = 0), splits = 2, n_same = 24, n_diff = 0
+2026-12-18 19:42:37 [debug    ] [llama-server] 0.33.390.867 I sched_graph_realloc: graph reallocation: nodes = 7363 (changed = 0), splits = 2, n_same = 25, n_diff = 0
+2026-12-18 19:42:37 [debug    ] [llama-server] 0.33.519.756 I sched_graph_realloc: graph reallocation: nodes = 7363 (changed = 0), splits = 2, n_same = 26, n_diff = 0
+2026-12-18 19:42:37 [debug    ] [llama-server] 0.33.646.135 I sched_graph_realloc: graph reallocation: nodes = 87 (changed = 0), splits = 2, n_same = 23, n_diff = 0
+2026-12-18 19:42:37 [debug    ] [llama-server] 0.33.685.690 I sched_graph_realloc: graph reallocation: nodes = 87 (changed = 0), splits = 2, n_same = 24, n_diff = 0
+2026-12-18 19:42:37 [debug    ] [llama-server] 0.33.689.440 I sched_graph_realloc: graph reallocation: nodes = 87 (changed = 0), splits = 2, n_same = 25, n_diff = 0
+2026-12-18 19:42:37 [debug    ] [llama-server] 0.33.693.512 I sched_graph_realloc: graph reallocation: nodes = 87 (changed = 0), splits = 2, n_same = 26, n_diff = 0
+2026-12-18 19:42:37 [debug    ] [llama-server] 0.33.697.256 I slot print_timing: id  0 | task 0 | prompt processing, n_tokens =  14336, progress = 0.11, t =   4.10 s / 3498.67 tokens per second
+2026-12-18 19:42:37 [debug    ] [llama-server] 0.33.697.262 I slot   operator(): id  0 | task 0 | cached n_tokens = 14336, memory_seq_rm [14336, end)
+2026-12-18 19:42:37 [debug    ] [llama-server] 0.33.706.536 I sched_graph_realloc: graph reallocation: nodes = 7363 (changed = 0), splits = 2, n_same = 27, n_diff = 0
+2026-12-18 19:42:38 [debug    ] [llama-server] 0.33.802.408 I sched_graph_realloc: graph reallocation: nodes = 7363 (changed = 0), splits = 2, n_same = 28, n_diff = 0
+2026-12-18 19:42:38 [debug    ] [llama-server] 0.33.931.960 I sched_graph_realloc: graph reallocation: nodes = 7363 (changed = 0), splits = 2, n_same = 29, n_diff = 0
+2026-12-18 19:42:38 [debug    ] [llama-server] 0.34.061.328 I sched_graph_realloc: graph reallocation: nodes = 7363 (changed = 0), splits = 2, n_same = 30, n_diff = 0
+2026-12-18 19:42:38 [debug    ] [llama-server] 0.34.188.885 I sched_graph_realloc: graph reallocation: nodes = 87 (changed = 0), splits = 2, n_same = 27, n_diff = 0
+2026-12-18 19:42:38 [debug    ] [llama-server] 0.34.229.238 I sched_graph_realloc: graph reallocation: nodes = 87 (changed = 0), splits = 2, n_same = 28, n_diff = 0
+2026-12-18 19:42:38 [debug    ] [llama-server] 0.34.233.783 I sched_graph_realloc: graph reallocation: nodes = 87 (changed = 0), splits = 2, n_same = 29, n_diff = 0
+2026-12-18 19:42:38 [debug    ] [llama-server] 0.34.237.148 I graph_mtp: MTP ubatch without outputs (graph 32): the block stops after its K/V writes (LLAMA_MTP_KV_ONLY=0 off)
+2026-12-18 19:42:38 [debug    ] [llama-server] 0.34.237.223 I sched_graph_realloc: graph reallocation: nodes = 87 (changed = 0), splits = 2, n_same = 30, n_diff = 0
+2026-12-18 19:42:38 [debug    ] [llama-server] 0.34.240.748 I slot print_timing: id  0 | task 0 | prompt processing, n_tokens =  16384, progress = 0.12, t =   4.64 s / 3530.24 tokens per second
+2026-12-18 19:42:38 [debug    ] [llama-server] 0.34.240.752 I slot   operator(): id  0 | task 0 | cached n_tokens = 16384, memory_seq_rm [16384, end)
+2026-12-18 19:42:38 [debug    ] [llama-server] 0.34.247.896 I sched_graph_realloc: graph reallocation: nodes = 7363 (changed = 0), splits = 2, n_same = 31, n_diff = 0
+2026-12-18 19:42:38 [debug    ] [llama-server] 0.34.345.969 I sched_graph_realloc: graph reallocation: nodes = 7363 (changed = 0), splits = 2, n_same = 32, n_diff = 0
+2026-12-18 19:42:38 [debug    ] [llama-server] 0.34.475.927 I sched_graph_realloc: graph reallocation: nodes = 7363 (changed = 0), splits = 2, n_same = 33, n_diff = 0
+2026-12-18 19:42:38 [debug    ] [llama-server] 0.34.608.338 I sched_graph_realloc: graph reallocation: nodes = 7363 (changed = 0), splits = 2, n_same = 34, n_diff = 0
+2026-12-18 19:42:38 [debug    ] [llama-server] 0.34.737.595 I sched_graph_realloc: graph reallocation: nodes = 87 (changed = 0), splits = 2, n_same = 31, n_diff = 0
+2026-12-18 19:42:39 [debug    ] [llama-server] 0.34.777.876 I sched_graph_realloc: graph reallocation: nodes = 87 (changed = 0), splits = 2, n_same = 32, n_diff = 0
+2026-12-18 19:42:39 [debug    ] [llama-server] 0.34.781.717 I sched_graph_realloc: graph reallocation: nodes = 87 (changed = 0), splits = 2, n_same = 33, n_diff = 0
+2026-12-18 19:42:39 [debug    ] [llama-server] 0.34.785.839 I sched_graph_realloc: graph reallocation: nodes = 87 (changed = 0), splits = 2, n_same = 34, n_diff = 0
+2026-12-18 19:42:39 [debug    ] [llama-server] 0.34.789.428 I slot print_timing: id  0 | task 0 | prompt processing, n_tokens =  18432, progress = 0.14, t =   5.19 s / 3551.64 tokens per second
+2026-12-18 19:42:39 [debug    ] [llama-server] 0.34.789.435 I slot   operator(): id  0 | task 0 | cached n_tokens = 18432, memory_seq_rm [18432, end)
+2026-12-18 19:42:39 [debug    ] [llama-server] 0.34.799.844 I sched_graph_realloc: graph reallocation: nodes = 7363 (changed = 0), splits = 2, n_same = 35, n_diff = 0
+2026-12-18 19:42:39 [debug    ] [llama-server] 0.34.897.723 I sched_graph_realloc: graph reallocation: nodes = 7363 (changed = 0), splits = 2, n_same = 36, n_diff = 0
+2026-12-18 19:42:39 [debug    ] [llama-server] 0.35.029.966 I sched_graph_realloc: graph reallocation: nodes = 7363 (changed = 0), splits = 2, n_same = 37, n_diff = 0
+2026-12-18 19:42:39 [debug    ] [llama-server] 0.35.161.735 I sched_graph_realloc: graph reallocation: nodes = 7363 (changed = 0), splits = 2, n_same = 38, n_diff = 0
+2026-12-18 19:42:39 [debug    ] [llama-server] 0.35.292.608 I sched_graph_realloc: graph reallocation: nodes = 87 (changed = 0), splits = 2, n_same = 35, n_diff = 0
+2026-12-18 19:42:39 [debug    ] [llama-server] 0.35.332.879 I sched_graph_realloc: graph reallocation: nodes = 87 (changed = 0), splits = 2, n_same = 36, n_diff = 0
+2026-12-18 19:42:39 [debug    ] [llama-server] 0.35.337.577 I sched_graph_realloc: graph reallocation: nodes = 87 (changed = 0), splits = 2, n_same = 37, n_diff = 0
+2026-12-18 19:42:39 [debug    ] [llama-server] 0.35.341.806 I sched_graph_realloc: graph reallocation: nodes = 87 (changed = 0), splits = 2, n_same = 38, n_diff = 0
+2026-12-18 19:42:39 [debug    ] [llama-server] 0.35.345.395 I slot print_timing: id  0 | task 0 | prompt processing, n_tokens =  20480, progress = 0.16, t =   5.75 s / 3564.42 tokens per second
+2026-12-18 19:42:39 [debug    ] [llama-server] 0.35.345.403 I slot   operator(): id  0 | task 0 | cached n_tokens = 20480, memory_seq_rm [20480, end)
+2026-12-18 19:42:39 [debug    ] [llama-server] 0.35.357.027 I sched_graph_realloc: graph reallocation: nodes = 7363 (changed = 0), splits = 2, n_same = 39, n_diff = 0
+2026-12-18 19:42:39 [debug    ] [llama-server] 0.35.456.305 I sched_graph_realloc: graph reallocation: nodes = 7363 (changed = 0), splits = 2, n_same = 40, n_diff = 0
+2026-12-18 19:42:39 [debug    ] [llama-server] 0.35.589.652 I sched_graph_realloc: graph reallocation: nodes = 7363 (changed = 0), splits = 2, n_same = 41, n_diff = 0
+2026-12-18 19:42:39 [debug    ] [llama-server] 0.35.723.504 I sched_graph_realloc: graph reallocation: nodes = 7363 (changed = 0), splits = 2, n_same = 42, n_diff = 0
+2026-12-18 19:42:40 [debug    ] [llama-server] 0.35.857.251 I sched_graph_realloc: graph reallocation: nodes = 87 (changed = 0), splits = 2, n_same = 39, n_diff = 0
+2026-12-18 19:42:40 [debug    ] [llama-server] 0.35.897.617 I sched_graph_realloc: graph reallocation: nodes = 87 (changed = 0), splits = 2, n_same = 40, n_diff = 0
+2026-12-18 19:42:40 [debug    ] [llama-server] 0.35.903.192 I sched_graph_realloc: graph reallocation: nodes = 87 (changed = 0), splits = 2, n_same = 41, n_diff = 0
+2026-12-18 19:42:40 [debug    ] [llama-server] 0.35.909.180 I sched_graph_realloc: graph reallocation: nodes = 87 (changed = 0), splits = 2, n_same = 42, n_diff = 0
+2026-12-18 19:42:40 [debug    ] [llama-server] 0.35.914.389 I slot print_timing: id  0 | task 0 | prompt processing, n_tokens =  22528, progress = 0.17, t =   6.31 s / 3567.58 tokens per second
+2026-12-18 19:42:40 [debug    ] [llama-server] 0.35.914.400 I slot   operator(): id  0 | task 0 | cached n_tokens = 22528, memory_seq_rm [22528, end)
+2026-12-18 19:42:40 [debug    ] [llama-server] 0.35.931.475 I sched_graph_realloc: graph reallocation: nodes = 7363 (changed = 0), splits = 2, n_same = 43, n_diff = 0
+2026-12-18 19:42:40 [debug    ] [llama-server] 0.36.042.953 I sched_graph_realloc: graph reallocation: nodes = 7363 (changed = 0), splits = 2, n_same = 44, n_diff = 0
+2026-12-18 19:42:40 [debug    ] [llama-server] 0.36.180.866 I sched_graph_realloc: graph reallocation: nodes = 7363 (changed = 0), splits = 2, n_same = 45, n_diff = 0
+2026-12-18 19:42:40 [debug    ] [llama-server] 0.36.314.637 I sched_graph_realloc: graph reallocation: nodes = 7363 (changed = 0), splits = 2, n_same = 46, n_diff = 0
+2026-12-18 19:42:40 [debug    ] [llama-server] 0.36.449.272 I sched_graph_realloc: graph reallocation: nodes = 87 (changed = 0), splits = 2, n_same = 43, n_diff = 0
+2026-12-18 19:42:40 [debug    ] [llama-server] 0.36.489.731 I sched_graph_realloc: graph reallocation: nodes = 87 (changed = 0), splits = 2, n_same = 44, n_diff = 0
+2026-12-18 19:42:40 [debug    ] [llama-server] 0.36.495.419 I sched_graph_realloc: graph reallocation: nodes = 87 (changed = 0), splits = 2, n_same = 45, n_diff = 0
+2026-12-18 19:42:40 [debug    ] [llama-server] 0.36.501.253 I sched_graph_realloc: graph reallocation: nodes = 87 (changed = 0), splits = 2, n_same = 46, n_diff = 0
+2026-12-18 19:42:40 [debug    ] [llama-server] 0.36.506.475 I slot print_timing: id  0 | task 0 | prompt processing, n_tokens =  24576, progress = 0.19, t =   6.91 s / 3558.27 tokens per second
+2026-12-18 19:42:40 [debug    ] [llama-server] 0.36.506.484 I slot   operator(): id  0 | task 0 | cached n_tokens = 24576, memory_seq_rm [24576, end)
+2026-12-18 19:42:40 [debug    ] [llama-server] 0.36.522.104 I sched_graph_realloc: graph reallocation: nodes = 7363 (changed = 0), splits = 2, n_same = 47, n_diff = 0
+2026-12-18 19:42:40 [debug    ] [llama-server] 0.36.631.569 I sched_graph_realloc: graph reallocation: nodes = 7363 (changed = 0), splits = 2, n_same = 48, n_diff = 0
+2026-12-18 19:42:41 [debug    ] [llama-server] 0.36.770.778 I sched_graph_realloc: graph reallocation: nodes = 7363 (changed = 0), splits = 2, n_same = 49, n_diff = 0
+2026-12-18 19:42:41 [debug    ] [llama-server] 0.36.910.722 I sched_graph_realloc: graph reallocation: nodes = 7363 (changed = 0), splits = 2, n_same = 50, n_diff = 0
+2026-12-18 19:42:41 [debug    ] [llama-server] 0.37.043.916 I sched_graph_realloc: graph reallocation: nodes = 87 (changed = 0), splits = 2, n_same = 47, n_diff = 0
+2026-12-18 19:42:41 [debug    ] [llama-server] 0.37.084.718 I sched_graph_realloc: graph reallocation: nodes = 87 (changed = 0), splits = 2, n_same = 48, n_diff = 0
+2026-12-18 19:42:41 [debug    ] [llama-server] 0.37.090.482 I sched_graph_realloc: graph reallocation: nodes = 87 (changed = 0), splits = 2, n_same = 49, n_diff = 0
+2026-12-18 19:42:41 [debug    ] [llama-server] 0.37.096.260 I sched_graph_realloc: graph reallocation: nodes = 87 (changed = 0), splits = 2, n_same = 50, n_diff = 0
+2026-12-18 19:42:41 [debug    ] [llama-server] 0.37.101.741 I slot print_timing: id  0 | task 0 | prompt processing, n_tokens =  26624, progress = 0.20, t =   7.50 s / 3548.92 tokens per second
+2026-12-18 19:42:41 [debug    ] [llama-server] 0.37.101.755 I slot   operator(): id  0 | task 0 | cached n_tokens = 26624, memory_seq_rm [26624, end)
+2026-12-18 19:42:41 [debug    ] [llama-server] 0.37.117.623 I sched_graph_realloc: graph reallocation: nodes = 7363 (changed = 0), splits = 2, n_same = 51, n_diff = 0
+2026-12-18 19:42:41 [debug    ] [llama-server] 0.37.227.565 I sched_graph_realloc: graph reallocation: nodes = 7363 (changed = 0), splits = 2, n_same = 52, n_diff = 0
+2026-12-18 19:42:41 [debug    ] [llama-server] 0.37.367.684 I sched_graph_realloc: graph reallocation: nodes = 7363 (changed = 0), splits = 2, n_same = 53, n_diff = 0
+2026-12-18 19:42:41 [debug    ] [llama-server] 0.37.508.033 I sched_graph_realloc: graph reallocation: nodes = 7363 (changed = 0), splits = 2, n_same = 54, n_diff = 0
+2026-12-18 19:42:41 [debug    ] [llama-server] 0.37.643.494 I sched_graph_realloc: graph reallocation: nodes = 87 (changed = 0), splits = 2, n_same = 51, n_diff = 0
+2026-12-18 19:42:41 [debug    ] [llama-server] 0.37.684.406 I sched_graph_realloc: graph reallocation: nodes = 87 (changed = 0), splits = 2, n_same = 52, n_diff = 0
+2026-12-18 19:42:41 [debug    ] [llama-server] 0.37.689.475 I sched_graph_realloc: graph reallocation: nodes = 87 (changed = 0), splits = 2, n_same = 53, n_diff = 0
+2026-12-18 19:42:41 [debug    ] [llama-server] 0.37.694.368 I sched_graph_realloc: graph reallocation: nodes = 87 (changed = 0), splits = 2, n_same = 54, n_diff = 0
+2026-12-18 19:42:41 [debug    ] [llama-server] 0.37.698.487 I slot print_timing: id  0 | task 0 | prompt processing, n_tokens =  28672, progress = 0.22, t =   8.10 s / 3540.31 tokens per second
+2026-12-18 19:42:41 [debug    ] [llama-server] 0.37.698.494 I slot   operator(): id  0 | task 0 | cached n_tokens = 28672, memory_seq_rm [28672, end)
+2026-12-18 19:42:41 [debug    ] [llama-server] 0.37.710.958 I sched_graph_realloc: graph reallocation: nodes = 7363 (changed = 0), splits = 2, n_same = 55, n_diff = 0
+2026-12-18 19:42:42 [debug    ] [llama-server] 0.37.817.608 I sched_graph_realloc: graph reallocation: nodes = 7363 (changed = 0), splits = 2, n_same = 56, n_diff = 0
+2026-12-18 19:42:42 [debug    ] [llama-server] 0.37.958.416 I sched_graph_realloc: graph reallocation: nodes = 7363 (changed = 0), splits = 2, n_same = 57, n_diff = 0
+2026-12-18 19:42:42 [debug    ] [llama-server] 0.38.096.066 I sched_graph_realloc: graph reallocation: nodes = 7363 (changed = 0), splits = 2, n_same = 58, n_diff = 0
+2026-12-18 19:42:42 [debug    ] [llama-server] 0.38.232.295 I sched_graph_realloc: graph reallocation: nodes = 87 (changed = 0), splits = 2, n_same = 55, n_diff = 0
+2026-12-18 19:42:42 [debug    ] [llama-server] 0.38.273.314 I sched_graph_realloc: graph reallocation: nodes = 87 (changed = 0), splits = 2, n_same = 56, n_diff = 0
+2026-12-18 19:42:42 [debug    ] [llama-server] 0.38.278.351 I sched_graph_realloc: graph reallocation: nodes = 87 (changed = 0), splits = 2, n_same = 57, n_diff = 0
+2026-12-18 19:42:42 [debug    ] [llama-server] 0.38.283.664 I sched_graph_realloc: graph reallocation: nodes = 87 (changed = 0), splits = 2, n_same = 58, n_diff = 0
+2026-12-18 19:42:42 [debug    ] [llama-server] 0.38.288.375 I slot print_timing: id  0 | task 0 | prompt processing, n_tokens =  30720, progress = 0.23, t =   8.69 s / 3535.65 tokens per second
+2026-12-18 19:42:42 [debug    ] [llama-server] 0.38.288.383 I slot   operator(): id  0 | task 0 | cached n_tokens = 30720, memory_seq_rm [30720, end)
+2026-12-18 19:42:42 [debug    ] [llama-server] 0.38.301.187 I sched_graph_realloc: graph reallocation: nodes = 7363 (changed = 0), splits = 2, n_same = 59, n_diff = 0
+2026-12-18 19:42:42 [debug    ] [llama-server] 0.38.404.375 I sched_graph_realloc: graph reallocation: nodes = 7363 (changed = 0), splits = 2, n_same = 60, n_diff = 0
+2026-12-18 19:42:42 [debug    ] [llama-server] 0.38.544.235 I sched_graph_realloc: graph reallocation: nodes = 7363 (changed = 0), splits = 2, n_same = 61, n_diff = 0
+2026-12-18 19:42:42 [debug    ] [llama-server] 0.38.681.778 I sched_graph_realloc: graph reallocation: nodes = 7363 (changed = 0), splits = 2, n_same = 62, n_diff = 0
+2026-12-18 19:42:43 [debug    ] [llama-server] 0.38.817.216 I sched_graph_realloc: graph reallocation: nodes = 87 (changed = 0), splits = 2, n_same = 59, n_diff = 0
+2026-12-18 19:42:43 [debug    ] [llama-server] 0.38.858.864 I sched_graph_realloc: graph reallocation: nodes = 87 (changed = 0), splits = 2, n_same = 60, n_diff = 0
+2026-12-18 19:42:43 [debug    ] [llama-server] 0.38.863.596 I sched_graph_realloc: graph reallocation: nodes = 87 (changed = 0), splits = 2, n_same = 61, n_diff = 0
+2026-12-18 19:42:43 [debug    ] [llama-server] 0.38.868.207 I graph_mtp: MTP ubatch without outputs (graph 64): the block stops after its K/V writes (LLAMA_MTP_KV_ONLY=0 off)
+2026-12-18 19:42:43 [debug    ] [llama-server] 0.38.868.323 I sched_graph_realloc: graph reallocation: nodes = 87 (changed = 0), splits = 2, n_same = 62, n_diff = 0
+2026-12-18 19:42:43 [debug    ] [llama-server] 0.38.872.364 I slot print_timing: id  0 | task 0 | prompt processing, n_tokens =  32768, progress = 0.25, t =   9.27 s / 3533.83 tokens per second
+2026-12-18 19:42:43 [debug    ] [llama-server] 0.38.872.372 I slot   operator(): id  0 | task 0 | cached n_tokens = 32768, memory_seq_rm [32768, end)
+2026-12-18 19:42:43 [debug    ] [llama-server] 0.38.886.144 I sched_graph_realloc: graph reallocation: nodes = 7363 (changed = 0), splits = 2, n_same = 63, n_diff = 0
+2026-12-18 19:42:43 [debug    ] [llama-server] 0.38.989.487 I sched_graph_realloc: graph reallocation: nodes = 7363 (changed = 0), splits = 2, n_same = 64, n_diff = 0
+2026-12-18 19:42:43 [debug    ] [llama-server] 0.39.129.868 I sched_graph_realloc: graph reallocation: nodes = 7363 (changed = 0), splits = 2, n_same = 65, n_diff = 0
+2026-12-18 19:42:43 [info     ] engine_stats                   gen_tok_s=0.0 prompt_tok_s=0.0 running=1 waiting=0
+2026-12-18 19:42:43 [debug    ] [llama-server] 0.39.267.181 I sched_graph_realloc: graph reallocation: nodes = 7363 (changed = 0), splits = 2, n_same = 66, n_diff = 0
+2026-12-18 19:42:43 [debug    ] [llama-server] 0.39.405.083 I sched_graph_realloc: graph reallocation: nodes = 87 (changed = 0), splits = 2, n_same = 63, n_diff = 0
+2026-12-18 19:42:43 [debug    ] [llama-server] 0.39.447.920 I sched_graph_realloc: graph reallocation: nodes = 87 (changed = 0), splits = 2, n_same = 64, n_diff = 0
+2026-12-18 19:42:43 [debug    ] [llama-server] 0.39.452.325 I sched_graph_realloc: graph reallocation: nodes = 87 (changed = 0), splits = 2, n_same = 65, n_diff = 0
+2026-12-18 19:42:43 [debug    ] [llama-server] 0.39.456.947 I sched_graph_realloc: graph reallocation: nodes = 87 (changed = 0), splits = 2, n_same = 66, n_diff = 0
+2026-12-18 19:42:43 [debug    ] [llama-server] 0.39.461.013 I slot print_timing: id  0 | task 0 | prompt processing, n_tokens =  34816, progress = 0.27, t =   9.86 s / 3530.57 tokens per second
+2026-12-18 19:42:43 [debug    ] [llama-server] 0.39.461.020 I slot   operator(): id  0 | task 0 | cached n_tokens = 34816, memory_seq_rm [34816, end)
+2026-12-18 19:42:43 [debug    ] [llama-server] 0.39.472.851 I sched_graph_realloc: graph reallocation: nodes = 7363 (changed = 0), splits = 2, n_same = 67, n_diff = 0
+2026-12-18 19:42:43 [debug    ] [llama-server] 0.39.577.059 I sched_graph_realloc: graph reallocation: nodes = 7363 (changed = 0), splits = 2, n_same = 68, n_diff = 0
+2026-12-18 19:42:43 [debug    ] [llama-server] 0.39.717.203 I sched_graph_realloc: graph reallocation: nodes = 7363 (changed = 0), splits = 2, n_same = 69, n_diff = 0
+2026-12-18 19:42:44 [debug    ] [llama-server] 0.39.856.435 I sched_graph_realloc: graph reallocation: nodes = 7363 (changed = 0), splits = 2, n_same = 70, n_diff = 0
+2026-12-18 19:42:44 [debug    ] [llama-server] 0.39.995.170 I sched_graph_realloc: graph reallocation: nodes = 87 (changed = 0), splits = 2, n_same = 67, n_diff = 0
+2026-12-18 19:42:44 [debug    ] [llama-server] 0.40.038.160 I sched_graph_realloc: graph reallocation: nodes = 87 (changed = 0), splits = 2, n_same = 68, n_diff = 0
+2026-12-18 19:42:44 [debug    ] [llama-server] 0.40.043.141 I sched_graph_realloc: graph reallocation: nodes = 87 (changed = 0), splits = 2, n_same = 69, n_diff = 0
+2026-12-18 19:42:44 [debug    ] [llama-server] 0.40.048.132 I sched_graph_realloc: graph reallocation: nodes = 87 (changed = 0), splits = 2, n_same = 70, n_diff = 0
+2026-12-18 19:42:44 [debug    ] [llama-server] 0.40.052.246 I slot print_timing: id  0 | task 0 | prompt processing, n_tokens =  36864, progress = 0.28, t =  10.45 s / 3526.80 tokens per second
+2026-12-18 19:42:44 [debug    ] [llama-server] 0.40.052.251 I slot   operator(): id  0 | task 0 | cached n_tokens = 36864, memory_seq_rm [36864, end)
+2026-12-18 19:42:44 [debug    ] [llama-server] 0.40.063.721 I sched_graph_realloc: graph reallocation: nodes = 7363 (changed = 0), splits = 2, n_same = 71, n_diff = 0
+2026-12-18 19:42:44 [debug    ] [llama-server] 0.40.167.781 I sched_graph_realloc: graph reallocation: nodes = 7363 (changed = 0), splits = 2, n_same = 72, n_diff = 0
+2026-12-18 19:42:44 [debug    ] [llama-server] 0.40.310.907 I sched_graph_realloc: graph reallocation: nodes = 7363 (changed = 0), splits = 2, n_same = 73, n_diff = 0
+2026-12-18 19:42:44 [debug    ] [llama-server] 0.40.454.333 I sched_graph_realloc: graph reallocation: nodes = 7363 (changed = 0), splits = 2, n_same = 74, n_diff = 0
+2026-12-18 19:42:44 [debug    ] [llama-server] 0.40.591.148 I sched_graph_realloc: graph reallocation: nodes = 87 (changed = 0), splits = 2, n_same = 71, n_diff = 0
+2026-12-18 19:42:44 [debug    ] [llama-server] 0.40.634.517 I sched_graph_realloc: graph reallocation: nodes = 87 (changed = 0), splits = 2, n_same = 72, n_diff = 0
+2026-12-18 19:42:44 [debug    ] [llama-server] 0.40.640.431 I sched_graph_realloc: graph reallocation: nodes = 87 (changed = 0), splits = 2, n_same = 73, n_diff = 0
+2026-12-18 19:42:44 [debug    ] [llama-server] 0.40.646.159 I sched_graph_realloc: graph reallocation: nodes = 87 (changed = 0), splits = 2, n_same = 74, n_diff = 0
+2026-12-18 19:42:44 [debug    ] [llama-server] 0.40.650.949 I slot print_timing: id  0 | task 0 | prompt processing, n_tokens =  38912, progress = 0.30, t =  11.05 s / 3521.06 tokens per second
+2026-12-18 19:42:44 [debug    ] [llama-server] 0.40.650.956 I slot   operator(): id  0 | task 0 | cached n_tokens = 38912, memory_seq_rm [38912, end)
+2026-12-18 19:42:44 [debug    ] [llama-server] 0.40.664.830 I sched_graph_realloc: graph reallocation: nodes = 7363 (changed = 0), splits = 2, n_same = 75, n_diff = 0
+2026-12-18 19:42:45 [debug    ] [llama-server] 0.40.781.411 I sched_graph_realloc: graph reallocation: nodes = 7363 (changed = 0), splits = 2, n_same = 76, n_diff = 0
+2026-12-18 19:42:45 [debug    ] [llama-server] 0.40.933.897 I sched_graph_realloc: graph reallocation: nodes = 7363 (changed = 0), splits = 2, n_same = 77, n_diff = 0
+2026-12-18 19:42:45 [debug    ] [llama-server] 0.41.082.368 I sched_graph_realloc: graph reallocation: nodes = 7363 (changed = 0), splits = 2, n_same = 78, n_diff = 0
+2026-12-18 19:42:45 [debug    ] [llama-server] 0.41.218.357 I sched_graph_realloc: graph reallocation: nodes = 87 (changed = 0), splits = 2, n_same = 75, n_diff = 0
+2026-12-18 19:42:45 [debug    ] [llama-server] 0.41.261.245 I sched_graph_realloc: graph reallocation: nodes = 87 (changed = 0), splits = 2, n_same = 76, n_diff = 0
+2026-12-18 19:42:45 [debug    ] [llama-server] 0.41.265.884 I sched_graph_realloc: graph reallocation: nodes = 87 (changed = 0), splits = 2, n_same = 77, n_diff = 0
+2026-12-18 19:42:45 [debug    ] [llama-server] 0.41.271.742 I sched_graph_realloc: graph reallocation: nodes = 87 (changed = 0), splits = 2, n_same = 78, n_diff = 0
+2026-12-18 19:42:45 [debug    ] [llama-server] 0.41.278.744 I slot print_timing: id  0 | task 0 | prompt processing, n_tokens =  40960, progress = 0.31, t =  11.68 s / 3507.15 tokens per second
+2026-12-18 19:42:45 [debug    ] [llama-server] 0.41.278.756 I slot   operator(): id  0 | task 0 | cached n_tokens = 40960, memory_seq_rm [40960, end)
+2026-12-18 19:42:45 [debug    ] [llama-server] 0.41.297.101 I sched_graph_realloc: graph reallocation: nodes = 7363 (changed = 0), splits = 2, n_same = 79, n_diff = 0
+2026-12-18 19:42:45 [debug    ] [llama-server] 0.41.413.009 I sched_graph_realloc: graph reallocation: nodes = 7363 (changed = 0), splits = 2, n_same = 80, n_diff = 0
+2026-12-18 19:42:45 [debug    ] [llama-server] 0.41.560.118 I sched_graph_realloc: graph reallocation: nodes = 7363 (changed = 0), splits = 2, n_same = 81, n_diff = 0
+2026-12-18 19:42:45 [debug    ] [llama-server] 0.41.706.183 I sched_graph_realloc: graph reallocation: nodes = 7363 (changed = 0), splits = 2, n_same = 82, n_diff = 0
+2026-12-18 19:42:46 [debug    ] [llama-server] 0.41.845.031 I sched_graph_realloc: graph reallocation: nodes = 87 (changed = 0), splits = 2, n_same = 79, n_diff = 0
+2026-12-18 19:42:46 [debug    ] [llama-server] 0.41.888.673 I sched_graph_realloc: graph reallocation: nodes = 87 (changed = 0), splits = 2, n_same = 80, n_diff = 0
+2026-12-18 19:42:46 [debug    ] [llama-server] 0.41.893.651 I sched_graph_realloc: graph reallocation: nodes = 87 (changed = 0), splits = 2, n_same = 81, n_diff = 0
+2026-12-18 19:42:46 [debug    ] [llama-server] 0.41.898.601 I sched_graph_realloc: graph reallocation: nodes = 87 (changed = 0), splits = 2, n_same = 82, n_diff = 0
+2026-12-18 19:42:46 [debug    ] [llama-server] 0.41.902.975 I slot print_timing: id  0 | task 0 | prompt processing, n_tokens =  43008, progress = 0.33, t =  12.30 s / 3495.66 tokens per second
+2026-12-18 19:42:46 [debug    ] [llama-server] 0.41.902.981 I slot   operator(): id  0 | task 0 | cached n_tokens = 43008, memory_seq_rm [43008, end)
+2026-12-18 19:42:46 [debug    ] [llama-server] 0.41.915.027 I sched_graph_realloc: graph reallocation: nodes = 7363 (changed = 0), splits = 2, n_same = 83, n_diff = 0
+2026-12-18 19:42:46 [debug    ] [llama-server] 0.42.028.958 I sched_graph_realloc: graph reallocation: nodes = 7363 (changed = 0), splits = 2, n_same = 84, n_diff = 0
+2026-12-18 19:42:46 [debug    ] [llama-server] 0.42.181.413 I sched_graph_realloc: graph reallocation: nodes = 7363 (changed = 0), splits = 2, n_same = 85, n_diff = 0
+2026-12-18 19:42:46 [debug    ] [llama-server] 0.42.331.755 I sched_graph_realloc: graph reallocation: nodes = 7363 (changed = 0), splits = 2, n_same = 86, n_diff = 0
+2026-12-18 19:42:46 [debug    ] [llama-server] 0.42.475.055 I sched_graph_realloc: graph reallocation: nodes = 87 (changed = 0), splits = 2, n_same = 83, n_diff = 0
+2026-12-18 19:42:46 [debug    ] [llama-server] 0.42.518.463 I sched_graph_realloc: graph reallocation: nodes = 87 (changed = 0), splits = 2, n_same = 84, n_diff = 0
+2026-12-18 19:42:46 [debug    ] [llama-server] 0.42.523.638 I sched_graph_realloc: graph reallocation: nodes = 87 (changed = 0), splits = 2, n_same = 85, n_diff = 0
+2026-12-18 19:42:46 [debug    ] [llama-server] 0.42.529.088 I sched_graph_realloc: graph reallocation: nodes = 87 (changed = 0), splits = 2, n_same = 86, n_diff = 0
+2026-12-18 19:42:46 [debug    ] [llama-server] 0.42.533.560 I slot print_timing: id  0 | task 0 | prompt processing, n_tokens =  45056, progress = 0.34, t =  12.93 s / 3483.57 tokens per second
+2026-12-18 19:42:46 [debug    ] [llama-server] 0.42.533.567 I slot   operator(): id  0 | task 0 | cached n_tokens = 45056, memory_seq_rm [45056, end)
+2026-12-18 19:42:46 [debug    ] [llama-server] 0.42.545.124 I sched_graph_realloc: graph reallocation: nodes = 7363 (changed = 0), splits = 2, n_same = 87, n_diff = 0
+2026-12-18 19:42:46 [debug    ] [llama-server] 0.42.656.976 I sched_graph_realloc: graph reallocation: nodes = 7363 (changed = 0), splits = 2, n_same = 88, n_diff = 0
+2026-12-18 19:42:47 [debug    ] [llama-server] 0.42.798.583 I sched_graph_realloc: graph reallocation: nodes = 7363 (changed = 0), splits = 2, n_same = 89, n_diff = 0
+2026-12-18 19:42:47 [debug    ] [llama-server] 0.42.948.937 I sched_graph_realloc: graph reallocation: nodes = 7363 (changed = 0), splits = 2, n_same = 90, n_diff = 0
+2026-12-18 19:42:47 [debug    ] [llama-server] 0.43.093.537 I sched_graph_realloc: graph reallocation: nodes = 87 (changed = 0), splits = 2, n_same = 87, n_diff = 0
+2026-12-18 19:42:47 [debug    ] [llama-server] 0.43.138.211 I sched_graph_realloc: graph reallocation: nodes = 87 (changed = 0), splits = 2, n_same = 88, n_diff = 0
+2026-12-18 19:42:47 [debug    ] [llama-server] 0.43.146.221 I sched_graph_realloc: graph reallocation: nodes = 87 (changed = 0), splits = 2, n_same = 89, n_diff = 0
+2026-12-18 19:42:47 [debug    ] [llama-server] 0.43.154.636 I sched_graph_realloc: graph reallocation: nodes = 87 (changed = 0), splits = 2, n_same = 90, n_diff = 0
+2026-12-18 19:42:47 [debug    ] [llama-server] 0.43.162.358 I slot print_timing: id  0 | task 0 | prompt processing, n_tokens =  47104, progress = 0.36, t =  13.56 s / 3473.08 tokens per second
+2026-12-18 19:42:47 [debug    ] [llama-server] 0.43.162.376 I slot   operator(): id  0 | task 0 | cached n_tokens = 47104, memory_seq_rm [47104, end)
+2026-12-18 19:42:47 [debug    ] [llama-server] 0.43.181.864 I sched_graph_realloc: graph reallocation: nodes = 7363 (changed = 0), splits = 2, n_same = 91, n_diff = 0
+2026-12-18 19:42:47 [debug    ] [llama-server] 0.43.303.641 I sched_graph_realloc: graph reallocation: nodes = 7363 (changed = 0), splits = 2, n_same = 92, n_diff = 0
+2026-12-18 19:42:47 [debug    ] [llama-server] 0.43.456.844 I sched_graph_realloc: graph reallocation: nodes = 7363 (changed = 0), splits = 2, n_same = 93, n_diff = 0
+2026-12-18 19:42:47 [debug    ] [llama-server] 0.43.609.481 I sched_graph_realloc: graph reallocation: nodes = 7363 (changed = 0), splits = 2, n_same = 94, n_diff = 0
+2026-12-18 19:42:48 [debug    ] [llama-server] 0.43.754.033 I sched_graph_realloc: graph reallocation: nodes = 87 (changed = 0), splits = 2, n_same = 91, n_diff = 0
+2026-12-18 19:42:48 [debug    ] [llama-server] 0.43.800.020 I sched_graph_realloc: graph reallocation: nodes = 87 (changed = 0), splits = 2, n_same = 92, n_diff = 0
+2026-12-18 19:42:48 [debug    ] [llama-server] 0.43.808.162 I sched_graph_realloc: graph reallocation: nodes = 87 (changed = 0), splits = 2, n_same = 93, n_diff = 0
+2026-12-18 19:42:48 [debug    ] [llama-server] 0.43.816.059 I sched_graph_realloc: graph reallocation: nodes = 87 (changed = 0), splits = 2, n_same = 94, n_diff = 0
+2026-12-18 19:42:48 [debug    ] [llama-server] 0.43.823.363 I slot print_timing: id  0 | task 0 | prompt processing, n_tokens =  49152, progress = 0.38, t =  14.22 s / 3455.66 tokens per second
+2026-12-18 19:42:48 [debug    ] [llama-server] 0.43.823.374 I slot   operator(): id  0 | task 0 | cached n_tokens = 49152, memory_seq_rm [49152, end)
+2026-12-18 19:42:48 [debug    ] [llama-server] 0.43.840.460 I sched_graph_realloc: graph reallocation: nodes = 7363 (changed = 0), splits = 2, n_same = 95, n_diff = 0
+2026-12-18 19:42:48 [debug    ] [llama-server] 0.43.954.807 I sched_graph_realloc: graph reallocation: nodes = 7363 (changed = 0), splits = 2, n_same = 96, n_diff = 0
+2026-12-18 19:42:48 [debug    ] [llama-server] 0.44.103.143 I sched_graph_realloc: graph reallocation: nodes = 7363 (changed = 0), splits = 2, n_same = 97, n_diff = 0
+2026-12-18 19:42:48 [debug    ] [llama-server] 0.44.254.841 I sched_graph_realloc: graph reallocation: nodes = 7363 (changed = 0), splits = 2, n_same = 98, n_diff = 0
+2026-12-18 19:42:48 [debug    ] [llama-server] 0.44.399.277 I sched_graph_realloc: graph reallocation: nodes = 87 (changed = 0), splits = 2, n_same = 95, n_diff = 0
+2026-12-18 19:42:48 [debug    ] [llama-server] 0.44.443.685 I sched_graph_realloc: graph reallocation: nodes = 87 (changed = 0), splits = 2, n_same = 96, n_diff = 0
+2026-12-18 19:42:48 [debug    ] [llama-server] 0.44.449.104 I sched_graph_realloc: graph reallocation: nodes = 87 (changed = 0), splits = 2, n_same = 97, n_diff = 0
+2026-12-18 19:42:48 [debug    ] [llama-server] 0.44.454.106 I sched_graph_realloc: graph reallocation: nodes = 87 (changed = 0), splits = 2, n_same = 98, n_diff = 0
+2026-12-18 19:42:48 [debug    ] [llama-server] 0.44.458.417 I slot print_timing: id  0 | task 0 | prompt processing, n_tokens =  51200, progress = 0.39, t =  14.86 s / 3445.79 tokens per second
+2026-12-18 19:42:48 [debug    ] [llama-server] 0.44.458.423 I slot   operator(): id  0 | task 0 | cached n_tokens = 51200, memory_seq_rm [51200, end)
+2026-12-18 19:42:48 [debug    ] [llama-server] 0.44.470.961 I sched_graph_realloc: graph reallocation: nodes = 7363 (changed = 0), splits = 2, n_same = 99, n_diff = 0
+2026-12-18 19:42:48 [debug    ] [llama-server] 0.44.584.780 I sched_graph_realloc: graph reallocation: nodes = 7363 (changed = 0), splits = 2, n_same = 100, n_diff = 0
+2026-12-18 19:42:48 [debug    ] [llama-server] 0.44.736.145 I sched_graph_realloc: graph reallocation: nodes = 7363 (changed = 0), splits = 2, n_same = 101, n_diff = 0
+2026-12-18 19:42:49 [debug    ] [llama-server] 0.44.889.502 I sched_graph_realloc: graph reallocation: nodes = 7363 (changed = 0), splits = 2, n_same = 102, n_diff = 0
+2026-12-18 19:42:49 [debug    ] [llama-server] 0.45.038.931 I sched_graph_realloc: graph reallocation: nodes = 87 (changed = 0), splits = 2, n_same = 99, n_diff = 0
+2026-12-18 19:42:49 [debug    ] [llama-server] 0.45.085.989 I sched_graph_realloc: graph reallocation: nodes = 87 (changed = 0), splits = 2, n_same = 100, n_diff = 0
+2026-12-18 19:42:49 [debug    ] [llama-server] 0.45.096.003 I sched_graph_realloc: graph reallocation: nodes = 87 (changed = 0), splits = 2, n_same = 101, n_diff = 0
+2026-12-18 19:42:49 [debug    ] [llama-server] 0.45.105.646 I sched_graph_realloc: graph reallocation: nodes = 87 (changed = 0), splits = 2, n_same = 102, n_diff = 0
+2026-12-18 19:42:49 [debug    ] [llama-server] 0.45.114.337 I slot print_timing: id  0 | task 0 | prompt processing, n_tokens =  53248, progress = 0.41, t =  15.51 s / 3432.12 tokens per second
+2026-12-18 19:42:49 [debug    ] [llama-server] 0.45.114.353 I slot   operator(): id  0 | task 0 | cached n_tokens = 53248, memory_seq_rm [53248, end)
+2026-12-18 19:42:49 [debug    ] [llama-server] 0.45.134.102 I sched_graph_realloc: graph reallocation: nodes = 7363 (changed = 0), splits = 2, n_same = 103, n_diff = 0
+2026-12-18 19:42:49 [debug    ] [llama-server] 0.45.256.832 I sched_graph_realloc: graph reallocation: nodes = 7363 (changed = 0), splits = 2, n_same = 104, n_diff = 0
+2026-12-18 19:42:49 [debug    ] [llama-server] 0.45.409.719 I sched_graph_realloc: graph reallocation: nodes = 7363 (changed = 0), splits = 2, n_same = 105, n_diff = 0
+2026-12-18 19:42:49 [debug    ] [llama-server] 0.45.559.235 I sched_graph_realloc: graph reallocation: nodes = 7363 (changed = 0), splits = 2, n_same = 106, n_diff = 0
+2026-12-18 19:42:49 [debug    ] [llama-server] 0.45.707.632 I sched_graph_realloc: graph reallocation: nodes = 87 (changed = 0), splits = 2, n_same = 103, n_diff = 0
+2026-12-18 19:42:50 [debug    ] [llama-server] 0.45.756.063 I sched_graph_realloc: graph reallocation: nodes = 87 (changed = 0), splits = 2, n_same = 104, n_diff = 0
+2026-12-18 19:42:50 [debug    ] [llama-server] 0.45.764.642 I sched_graph_realloc: graph reallocation: nodes = 87 (changed = 0), splits = 2, n_same = 105, n_diff = 0
+2026-12-18 19:42:50 [debug    ] [llama-server] 0.45.773.045 I sched_graph_realloc: graph reallocation: nodes = 87 (changed = 0), splits = 2, n_same = 106, n_diff = 0
+2026-12-18 19:42:50 [debug    ] [llama-server] 0.45.780.950 I slot print_timing: id  0 | task 0 | prompt processing, n_tokens =  55296, progress = 0.42, t =  16.18 s / 3417.30 tokens per second
+2026-12-18 19:42:50 [debug    ] [llama-server] 0.45.780.959 I slot   operator(): id  0 | task 0 | cached n_tokens = 55296, memory_seq_rm [55296, end)
+2026-12-18 19:42:50 [debug    ] [llama-server] 0.45.798.740 I sched_graph_realloc: graph reallocation: nodes = 7363 (changed = 0), splits = 2, n_same = 107, n_diff = 0
+2026-12-18 19:42:50 [debug    ] [llama-server] 0.45.920.206 I sched_graph_realloc: graph reallocation: nodes = 7363 (changed = 0), splits = 2, n_same = 108, n_diff = 0
+2026-12-18 19:42:50 [debug    ] [llama-server] 0.46.077.845 I sched_graph_realloc: graph reallocation: nodes = 7363 (changed = 0), splits = 2, n_same = 109, n_diff = 0
+2026-12-18 19:42:50 [debug    ] [llama-server] 0.46.231.994 I sched_graph_realloc: graph reallocation: nodes = 7363 (changed = 0), splits = 2, n_same = 110, n_diff = 0
+2026-12-18 19:42:50 [debug    ] [llama-server] 0.46.381.641 I sched_graph_realloc: graph reallocation: nodes = 87 (changed = 0), splits = 2, n_same = 107, n_diff = 0
+2026-12-18 19:42:50 [debug    ] [llama-server] 0.46.427.752 I sched_graph_realloc: graph reallocation: nodes = 87 (changed = 0), splits = 2, n_same = 108, n_diff = 0
+2026-12-18 19:42:50 [debug    ] [llama-server] 0.46.433.231 I sched_graph_realloc: graph reallocation: nodes = 87 (changed = 0), splits = 2, n_same = 109, n_diff = 0
+2026-12-18 19:42:50 [debug    ] [llama-server] 0.46.438.617 I sched_graph_realloc: graph reallocation: nodes = 87 (changed = 0), splits = 2, n_same = 110, n_diff = 0
+2026-12-18 19:42:50 [debug    ] [llama-server] 0.46.443.414 I slot print_timing: id  0 | task 0 | prompt processing, n_tokens =  57344, progress = 0.44, t =  16.84 s / 3404.48 tokens per second
+2026-12-18 19:42:50 [debug    ] [llama-server] 0.46.443.420 I slot   operator(): id  0 | task 0 | cached n_tokens = 57344, memory_seq_rm [57344, end)
+2026-12-18 19:42:50 [debug    ] [llama-server] 0.46.454.531 I sched_graph_realloc: graph reallocation: nodes = 7363 (changed = 0), splits = 2, n_same = 111, n_diff = 0
+2026-12-18 19:42:50 [debug    ] [llama-server] 0.46.568.415 I sched_graph_realloc: graph reallocation: nodes = 7363 (changed = 0), splits = 2, n_same = 112, n_diff = 0
+2026-12-18 19:42:50 [debug    ] [llama-server] 0.46.717.325 I sched_graph_realloc: graph reallocation: nodes = 7363 (changed = 0), splits = 2, n_same = 113, n_diff = 0
+2026-12-18 19:42:51 [debug    ] [llama-server] 0.46.870.107 I sched_graph_realloc: graph reallocation: nodes = 7363 (changed = 0), splits = 2, n_same = 114, n_diff = 0
+2026-12-18 19:42:51 [debug    ] [llama-server] 0.47.019.488 I sched_graph_realloc: graph reallocation: nodes = 87 (changed = 0), splits = 2, n_same = 111, n_diff = 0
+2026-12-18 19:42:51 [debug    ] [llama-server] 0.47.063.575 I sched_graph_realloc: graph reallocation: nodes = 87 (changed = 0), splits = 2, n_same = 112, n_diff = 0
+2026-12-18 19:42:51 [debug    ] [llama-server] 0.47.069.789 I sched_graph_realloc: graph reallocation: nodes = 87 (changed = 0), splits = 2, n_same = 113, n_diff = 0
+2026-12-18 19:42:51 [debug    ] [llama-server] 0.47.075.886 I sched_graph_realloc: graph reallocation: nodes = 87 (changed = 0), splits = 2, n_same = 114, n_diff = 0
+2026-12-18 19:42:51 [debug    ] [llama-server] 0.47.081.001 I slot print_timing: id  0 | task 0 | prompt processing, n_tokens =  59392, progress = 0.45, t =  17.48 s / 3397.46 tokens per second
+2026-12-18 19:42:51 [debug    ] [llama-server] 0.47.081.007 I slot   operator(): id  0 | task 0 | cached n_tokens = 59392, memory_seq_rm [59392, end)
+2026-12-18 19:42:51 [debug    ] [llama-server] 0.47.093.551 I sched_graph_realloc: graph reallocation: nodes = 7363 (changed = 0), splits = 2, n_same = 115, n_diff = 0
+2026-12-18 19:42:51 [debug    ] [llama-server] 0.47.205.962 I sched_graph_realloc: graph reallocation: nodes = 7363 (changed = 0), splits = 2, n_same = 116, n_diff = 0
+2026-12-18 19:42:51 [debug    ] [llama-server] 0.47.357.770 I sched_graph_realloc: graph reallocation: nodes = 7363 (changed = 0), splits = 2, n_same = 117, n_diff = 0
+2026-12-18 19:42:51 [debug    ] [llama-server] 0.47.508.899 I sched_graph_realloc: graph reallocation: nodes = 7363 (changed = 0), splits = 2, n_same = 118, n_diff = 0
+2026-12-18 19:42:51 [debug    ] [llama-server] 0.47.659.287 I sched_graph_realloc: graph reallocation: nodes = 87 (changed = 0), splits = 2, n_same = 115, n_diff = 0
+2026-12-18 19:42:51 [debug    ] [llama-server] 0.47.705.730 I sched_graph_realloc: graph reallocation: nodes = 87 (changed = 0), splits = 2, n_same = 116, n_diff = 0
+2026-12-18 19:42:51 [debug    ] [llama-server] 0.47.711.604 I sched_graph_realloc: graph reallocation: nodes = 87 (changed = 0), splits = 2, n_same = 117, n_diff = 0
+2026-12-18 19:42:51 [debug    ] [llama-server] 0.47.717.146 I sched_graph_realloc: graph reallocation: nodes = 87 (changed = 0), splits = 2, n_same = 118, n_diff = 0
+2026-12-18 19:42:51 [debug    ] [llama-server] 0.47.723.233 I slot print_timing: id  0 | task 0 | prompt processing, n_tokens =  61440, progress = 0.47, t =  18.12 s / 3390.07 tokens per second
+2026-12-18 19:42:51 [debug    ] [llama-server] 0.47.723.246 I slot   operator(): id  0 | task 0 | cached n_tokens = 61440, memory_seq_rm [61440, end)
+2026-12-18 19:42:51 [debug    ] [llama-server] 0.47.742.201 I sched_graph_realloc: graph reallocation: nodes = 7363 (changed = 0), splits = 2, n_same = 119, n_diff = 0
+2026-12-18 19:42:52 [debug    ] [llama-server] 0.47.866.087 I sched_graph_realloc: graph reallocation: nodes = 7363 (changed = 0), splits = 2, n_same = 120, n_diff = 0
+2026-12-18 19:42:52 [debug    ] [llama-server] 0.48.025.037 I sched_graph_realloc: graph reallocation: nodes = 7363 (changed = 0), splits = 2, n_same = 121, n_diff = 0
+2026-12-18 19:42:52 [debug    ] [llama-server] 0.48.180.491 I sched_graph_realloc: graph reallocation: nodes = 7363 (changed = 0), splits = 2, n_same = 122, n_diff = 0
+2026-12-18 19:42:52 [debug    ] [llama-server] 0.48.335.223 I sched_graph_realloc: graph reallocation: nodes = 87 (changed = 0), splits = 2, n_same = 119, n_diff = 0
+2026-12-18 19:42:52 [debug    ] [llama-server] 0.48.381.571 I sched_graph_realloc: graph reallocation: nodes = 87 (changed = 0), splits = 2, n_same = 120, n_diff = 0
+2026-12-18 19:42:52 [debug    ] [llama-server] 0.48.387.987 I sched_graph_realloc: graph reallocation: nodes = 87 (changed = 0), splits = 2, n_same = 121, n_diff = 0
+2026-12-18 19:42:52 [debug    ] [llama-server] 0.48.394.401 I sched_graph_realloc: graph reallocation: nodes = 87 (changed = 0), splits = 2, n_same = 122, n_diff = 0
+2026-12-18 19:42:52 [debug    ] [llama-server] 0.48.399.616 I slot print_timing: id  0 | task 0 | prompt processing, n_tokens =  63488, progress = 0.48, t =  18.80 s / 3377.04 tokens per second
+2026-12-18 19:42:52 [debug    ] [llama-server] 0.48.399.627 I slot   operator(): id  0 | task 0 | cached n_tokens = 63488, memory_seq_rm [63488, end)
+2026-12-18 19:42:52 [debug    ] [llama-server] 0.48.413.368 I sched_graph_realloc: graph reallocation: nodes = 7363 (changed = 0), splits = 2, n_same = 123, n_diff = 0
+2026-12-18 19:42:52 [debug    ] [llama-server] 0.48.533.710 I sched_graph_realloc: graph reallocation: nodes = 7363 (changed = 0), splits = 2, n_same = 124, n_diff = 0
+2026-12-18 19:42:52 [debug    ] [llama-server] 0.48.685.970 I sched_graph_realloc: graph reallocation: nodes = 7363 (changed = 0), splits = 2, n_same = 125, n_diff = 0
+2026-12-18 19:42:53 [debug    ] [llama-server] 0.48.845.271 I sched_graph_realloc: graph reallocation: nodes = 7363 (changed = 0), splits = 2, n_same = 126, n_diff = 0
+2026-12-18 19:42:53 [debug    ] [llama-server] 0.48.994.901 I sched_graph_realloc: graph reallocation: nodes = 87 (changed = 0), splits = 2, n_same = 123, n_diff = 0
+2026-12-18 19:42:53 [debug    ] [llama-server] 0.49.043.011 I sched_graph_realloc: graph reallocation: nodes = 87 (changed = 0), splits = 2, n_same = 124, n_diff = 0
+2026-12-18 19:42:53 [debug    ] [llama-server] 0.49.049.545 I sched_graph_realloc: graph reallocation: nodes = 87 (changed = 0), splits = 2, n_same = 125, n_diff = 0
+2026-12-18 19:42:53 [debug    ] [llama-server] 0.49.056.010 I graph_mtp: MTP ubatch without outputs (graph 128): the block stops after its K/V writes (LLAMA_MTP_KV_ONLY=0 off)
+2026-12-18 19:42:53 [debug    ] [llama-server] 0.49.056.128 I sched_graph_realloc: graph reallocation: nodes = 87 (changed = 0), splits = 2, n_same = 126, n_diff = 0
+2026-12-18 19:42:53 [debug    ] [llama-server] 0.49.061.846 I slot print_timing: id  0 | task 0 | prompt processing, n_tokens =  65536, progress = 0.50, t =  19.46 s / 3367.36 tokens per second
+2026-12-18 19:42:53 [debug    ] [llama-server] 0.49.061.852 I slot   operator(): id  0 | task 0 | cached n_tokens = 65536, memory_seq_rm [65536, end)
+2026-12-18 19:42:53 [debug    ] [llama-server] 0.49.074.517 I sched_graph_realloc: graph reallocation: nodes = 7363 (changed = 0), splits = 2, n_same = 127, n_diff = 0
+2026-12-18 19:42:53 [debug    ] [llama-server] 0.49.191.131 I sched_graph_realloc: graph reallocation: nodes = 7363 (changed = 0), splits = 2, n_same = 128, n_diff = 0
+2026-12-18 19:42:53 [info     ] engine_stats                   decode_calls_s=1.6 gen_tok_s=0.0 prompt_tok_s=0.0 running=1 waiting=0
+2026-12-18 19:42:53 [debug    ] [llama-server] 0.49.347.671 I sched_graph_realloc: graph reallocation: nodes = 7363 (changed = 0), splits = 2, n_same = 129, n_diff = 0
+2026-12-18 19:42:53 [debug    ] [llama-server] 0.49.507.846 I sched_graph_realloc: graph reallocation: nodes = 7363 (changed = 0), splits = 2, n_same = 130, n_diff = 0
+2026-12-18 19:42:53 [debug    ] [llama-server] 0.49.671.415 I sched_graph_realloc: graph reallocation: nodes = 87 (changed = 0), splits = 2, n_same = 127, n_diff = 0
+2026-12-18 19:42:53 [debug    ] [llama-server] 0.49.719.198 I sched_graph_realloc: graph reallocation: nodes = 87 (changed = 0), splits = 2, n_same = 128, n_diff = 0
+2026-12-18 19:42:53 [debug    ] [llama-server] 0.49.726.313 I sched_graph_realloc: graph reallocation: nodes = 87 (changed = 0), splits = 2, n_same = 129, n_diff = 0
+2026-12-18 19:42:53 [debug    ] [llama-server] 0.49.733.624 I sched_graph_realloc: graph reallocation: nodes = 87 (changed = 0), splits = 2, n_same = 130, n_diff = 0
+2026-12-18 19:42:53 [debug    ] [llama-server] 0.49.742.412 I slot print_timing: id  0 | task 0 | prompt processing, n_tokens =  67584, progress = 0.52, t =  20.14 s / 3355.27 tokens per second
+2026-12-18 19:42:53 [debug    ] [llama-server] 0.49.742.424 I slot   operator(): id  0 | task 0 | cached n_tokens = 67584, memory_seq_rm [67584, end)
+2026-12-18 19:42:54 [debug    ] [llama-server] 0.49.758.198 I sched_graph_realloc: graph reallocation: nodes = 7363 (changed = 0), splits = 2, n_same = 131, n_diff = 0
+2026-12-18 19:42:54 [debug    ] [llama-server] 0.49.881.503 I sched_graph_realloc: graph reallocation: nodes = 7363 (changed = 0), splits = 2, n_same = 132, n_diff = 0
+2026-12-18 19:42:54 [debug    ] [llama-server] 0.50.038.586 I sched_graph_realloc: graph reallocation: nodes = 7363 (changed = 0), splits = 2, n_same = 133, n_diff = 0
+2026-12-18 19:42:54 [debug    ] [llama-server] 0.50.195.539 I sched_graph_realloc: graph reallocation: nodes = 7363 (changed = 0), splits = 2, n_same = 134, n_diff = 0
+2026-12-18 19:42:54 [debug    ] [llama-server] 0.50.353.336 I sched_graph_realloc: graph reallocation: nodes = 87 (changed = 0), splits = 2, n_same = 131, n_diff = 0
+2026-12-18 19:42:54 [debug    ] [llama-server] 0.50.403.395 I sched_graph_realloc: graph reallocation: nodes = 87 (changed = 0), splits = 2, n_same = 132, n_diff = 0
+2026-12-18 19:42:54 [debug    ] [llama-server] 0.50.412.961 I sched_graph_realloc: graph reallocation: nodes = 87 (changed = 0), splits = 2, n_same = 133, n_diff = 0
+2026-12-18 19:42:54 [debug    ] [llama-server] 0.50.422.578 I sched_graph_realloc: graph reallocation: nodes = 87 (changed = 0), splits = 2, n_same = 134, n_diff = 0
+2026-12-18 19:42:54 [debug    ] [llama-server] 0.50.429.160 I slot print_timing: id  0 | task 0 | prompt processing, n_tokens =  69632, progress = 0.53, t =  20.83 s / 3342.96 tokens per second
+2026-12-18 19:42:54 [debug    ] [llama-server] 0.50.429.166 I slot   operator(): id  0 | task 0 | cached n_tokens = 69632, memory_seq_rm [69632, end)
+2026-12-18 19:42:54 [debug    ] [llama-server] 0.50.442.016 I sched_graph_realloc: graph reallocation: nodes = 7363 (changed = 0), splits = 2, n_same = 135, n_diff = 0
+2026-12-18 19:42:54 [debug    ] [llama-server] 0.50.561.956 I sched_graph_realloc: graph reallocation: nodes = 7363 (changed = 0), splits = 2, n_same = 136, n_diff = 0
+2026-12-18 19:42:54 [debug    ] [llama-server] 0.50.716.033 I sched_graph_realloc: graph reallocation: nodes = 7363 (changed = 0), splits = 2, n_same = 137, n_diff = 0
+2026-12-18 19:42:55 [debug    ] [llama-server] 0.50.873.547 I sched_graph_realloc: graph reallocation: nodes = 7363 (changed = 0), splits = 2, n_same = 138, n_diff = 0
+2026-12-18 19:42:55 [debug    ] [llama-server] 0.51.032.055 I sched_graph_realloc: graph reallocation: nodes = 87 (changed = 0), splits = 2, n_same = 135, n_diff = 0
+2026-12-18 19:42:55 [debug    ] [llama-server] 0.51.082.551 I sched_graph_realloc: graph reallocation: nodes = 87 (changed = 0), splits = 2, n_same = 136, n_diff = 0
+2026-12-18 19:42:55 [debug    ] [llama-server] 0.51.091.678 I sched_graph_realloc: graph reallocation: nodes = 87 (changed = 0), splits = 2, n_same = 137, n_diff = 0
+2026-12-18 19:42:55 [debug    ] [llama-server] 0.51.098.257 I sched_graph_realloc: graph reallocation: nodes = 87 (changed = 0), splits = 2, n_same = 138, n_diff = 0
+2026-12-18 19:42:55 [debug    ] [llama-server] 0.51.105.014 I slot print_timing: id  0 | task 0 | prompt processing, n_tokens =  71680, progress = 0.55, t =  21.51 s / 3333.14 tokens per second
+2026-12-18 19:42:55 [debug    ] [llama-server] 0.51.105.024 I slot   operator(): id  0 | task 0 | cached n_tokens = 71680, memory_seq_rm [71680, end)
+2026-12-18 19:42:55 [debug    ] [llama-server] 0.51.119.149 I sched_graph_realloc: graph reallocation: nodes = 7363 (changed = 0), splits = 2, n_same = 139, n_diff = 0
+2026-12-18 19:42:55 [debug    ] [llama-server] 0.51.239.900 I sched_graph_realloc: graph reallocation: nodes = 7363 (changed = 0), splits = 2, n_same = 140, n_diff = 0
+2026-12-18 19:42:55 [debug    ] [llama-server] 0.51.399.486 I sched_graph_realloc: graph reallocation: nodes = 7363 (changed = 0), splits = 2, n_same = 141, n_diff = 0
+2026-12-18 19:42:55 [debug    ] [llama-server] 0.51.558.719 I sched_graph_realloc: graph reallocation: nodes = 7363 (changed = 0), splits = 2, n_same = 142, n_diff = 0
+2026-12-18 19:42:55 [debug    ] [llama-server] 0.51.719.788 I sched_graph_realloc: graph reallocation: nodes = 87 (changed = 0), splits = 2, n_same = 139, n_diff = 0
+2026-12-18 19:42:56 [debug    ] [llama-server] 0.51.769.661 I sched_graph_realloc: graph reallocation: nodes = 87 (changed = 0), splits = 2, n_same = 140, n_diff = 0
+2026-12-18 19:42:56 [debug    ] [llama-server] 0.51.776.785 I sched_graph_realloc: graph reallocation: nodes = 87 (changed = 0), splits = 2, n_same = 141, n_diff = 0
+2026-12-18 19:42:56 [debug    ] [llama-server] 0.51.785.260 I sched_graph_realloc: graph reallocation: nodes = 87 (changed = 0), splits = 2, n_same = 142, n_diff = 0
+2026-12-18 19:42:56 [debug    ] [llama-server] 0.51.791.459 I slot print_timing: id  0 | task 0 | prompt processing, n_tokens =  73728, progress = 0.56, t =  22.19 s / 3322.32 tokens per second
+2026-12-18 19:42:56 [debug    ] [llama-server] 0.51.791.466 I slot   operator(): id  0 | task 0 | cached n_tokens = 73728, memory_seq_rm [73728, end)
+2026-12-18 19:42:56 [debug    ] [llama-server] 0.51.805.171 I sched_graph_realloc: graph reallocation: nodes = 7363 (changed = 0), splits = 2, n_same = 143, n_diff = 0
+2026-12-18 19:42:56 [debug    ] [llama-server] 0.51.925.053 I sched_graph_realloc: graph reallocation: nodes = 7363 (changed = 0), splits = 2, n_same = 144, n_diff = 0
+2026-12-18 19:42:56 [debug    ] [llama-server] 0.52.084.314 I sched_graph_realloc: graph reallocation: nodes = 7363 (changed = 0), splits = 2, n_same = 145, n_diff = 0
+2026-12-18 19:42:56 [debug    ] [llama-server] 0.52.245.099 I sched_graph_realloc: graph reallocation: nodes = 7363 (changed = 0), splits = 2, n_same = 146, n_diff = 0
+2026-12-18 19:42:56 [debug    ] [llama-server] 0.52.404.637 I sched_graph_realloc: graph reallocation: nodes = 87 (changed = 0), splits = 2, n_same = 143, n_diff = 0
+2026-12-18 19:42:56 [debug    ] [llama-server] 0.52.455.720 I sched_graph_realloc: graph reallocation: nodes = 87 (changed = 0), splits = 2, n_same = 144, n_diff = 0
+2026-12-18 19:42:56 [debug    ] [llama-server] 0.52.472.078 I sched_graph_realloc: graph reallocation: nodes = 87 (changed = 0), splits = 2, n_same = 145, n_diff = 0
+2026-12-18 19:42:56 [debug    ] [llama-server] 0.52.479.269 I sched_graph_realloc: graph reallocation: nodes = 87 (changed = 0), splits = 2, n_same = 146, n_diff = 0
+2026-12-18 19:42:56 [debug    ] [llama-server] 0.52.486.397 I slot print_timing: id  0 | task 0 | prompt processing, n_tokens =  75776, progress = 0.58, t =  22.89 s / 3310.92 tokens per second
+2026-12-18 19:42:56 [debug    ] [llama-server] 0.52.486.405 I slot   operator(): id  0 | task 0 | cached n_tokens = 75776, memory_seq_rm [75776, end)
+2026-12-18 19:42:56 [debug    ] [llama-server] 0.52.499.958 I sched_graph_realloc: graph reallocation: nodes = 7363 (changed = 0), splits = 2, n_same = 147, n_diff = 0
+2026-12-18 19:42:56 [debug    ] [llama-server] 0.52.622.697 I sched_graph_realloc: graph reallocation: nodes = 7363 (changed = 0), splits = 2, n_same = 148, n_diff = 0
+2026-12-18 19:42:57 [debug    ] [llama-server] 0.52.789.977 I sched_graph_realloc: graph reallocation: nodes = 7363 (changed = 0), splits = 2, n_same = 149, n_diff = 0
+2026-12-18 19:42:57 [debug    ] [llama-server] 0.52.956.496 I sched_graph_realloc: graph reallocation: nodes = 7363 (changed = 0), splits = 2, n_same = 150, n_diff = 0
+2026-12-18 19:42:57 [debug    ] [llama-server] 0.53.119.128 I sched_graph_realloc: graph reallocation: nodes = 87 (changed = 0), splits = 2, n_same = 147, n_diff = 0
+2026-12-18 19:42:57 [debug    ] [llama-server] 0.53.168.151 I sched_graph_realloc: graph reallocation: nodes = 87 (changed = 0), splits = 2, n_same = 148, n_diff = 0
+2026-12-18 19:42:57 [debug    ] [llama-server] 0.53.175.705 I sched_graph_realloc: graph reallocation: nodes = 87 (changed = 0), splits = 2, n_same = 149, n_diff = 0
+2026-12-18 19:42:57 [debug    ] [llama-server] 0.53.182.087 I sched_graph_realloc: graph reallocation: nodes = 87 (changed = 0), splits = 2, n_same = 150, n_diff = 0
+2026-12-18 19:42:57 [debug    ] [llama-server] 0.53.188.144 I slot print_timing: id  0 | task 0 | prompt processing, n_tokens =  77824, progress = 0.59, t =  23.59 s / 3299.25 tokens per second
+2026-12-18 19:42:57 [debug    ] [llama-server] 0.53.188.152 I slot   operator(): id  0 | task 0 | cached n_tokens = 77824, memory_seq_rm [77824, end)
+2026-12-18 19:42:57 [debug    ] [llama-server] 0.53.200.895 I sched_graph_realloc: graph reallocation: nodes = 7363 (changed = 0), splits = 2, n_same = 151, n_diff = 0
+2026-12-18 19:42:57 [debug    ] [llama-server] 0.53.322.701 I sched_graph_realloc: graph reallocation: nodes = 7363 (changed = 0), splits = 2, n_same = 152, n_diff = 0
+2026-12-18 19:42:57 [debug    ] [llama-server] 0.53.483.518 I sched_graph_realloc: graph reallocation: nodes = 7363 (changed = 0), splits = 2, n_same = 153, n_diff = 0
+2026-12-18 19:42:57 [debug    ] [llama-server] 0.53.646.015 I sched_graph_realloc: graph reallocation: nodes = 7363 (changed = 0), splits = 2, n_same = 154, n_diff = 0
+2026-12-18 19:42:58 [debug    ] [llama-server] 0.53.806.948 I sched_graph_realloc: graph reallocation: nodes = 87 (changed = 0), splits = 2, n_same = 151, n_diff = 0
+2026-12-18 19:42:58 [debug    ] [llama-server] 0.53.859.379 I sched_graph_realloc: graph reallocation: nodes = 87 (changed = 0), splits = 2, n_same = 152, n_diff = 0
+2026-12-18 19:42:58 [debug    ] [llama-server] 0.53.871.395 I sched_graph_realloc: graph reallocation: nodes = 87 (changed = 0), splits = 2, n_same = 153, n_diff = 0
+2026-12-18 19:42:58 [debug    ] [llama-server] 0.53.879.206 I sched_graph_realloc: graph reallocation: nodes = 87 (changed = 0), splits = 2, n_same = 154, n_diff = 0
+2026-12-18 19:42:58 [debug    ] [llama-server] 0.53.885.688 I slot print_timing: id  0 | task 0 | prompt processing, n_tokens =  79872, progress = 0.61, t =  24.29 s / 3288.82 tokens per second
+2026-12-18 19:42:58 [debug    ] [llama-server] 0.53.885.704 I slot   operator(): id  0 | task 0 | cached n_tokens = 79872, memory_seq_rm [79872, end)
+2026-12-18 19:42:58 [debug    ] [llama-server] 0.53.903.380 I sched_graph_realloc: graph reallocation: nodes = 7363 (changed = 0), splits = 2, n_same = 155, n_diff = 0
+2026-12-18 19:42:58 [debug    ] [llama-server] 0.54.036.659 I sched_graph_realloc: graph reallocation: nodes = 7363 (changed = 0), splits = 2, n_same = 156, n_diff = 0
+2026-12-18 19:42:58 [debug    ] [llama-server] 0.54.199.752 I sched_graph_realloc: graph reallocation: nodes = 7363 (changed = 0), splits = 2, n_same = 157, n_diff = 0
+2026-12-18 19:42:58 [debug    ] [llama-server] 0.54.364.673 I sched_graph_realloc: graph reallocation: nodes = 7363 (changed = 0), splits = 2, n_same = 158, n_diff = 0
+2026-12-18 19:42:58 [debug    ] [llama-server] 0.54.523.470 I sched_graph_realloc: graph reallocation: nodes = 87 (changed = 0), splits = 2, n_same = 155, n_diff = 0
+2026-12-18 19:42:58 [debug    ] [llama-server] 0.54.576.482 I sched_graph_realloc: graph reallocation: nodes = 87 (changed = 0), splits = 2, n_same = 156, n_diff = 0
+2026-12-18 19:42:58 [debug    ] [llama-server] 0.54.586.955 I sched_graph_realloc: graph reallocation: nodes = 87 (changed = 0), splits = 2, n_same = 157, n_diff = 0
+2026-12-18 19:42:58 [debug    ] [llama-server] 0.54.597.588 I sched_graph_realloc: graph reallocation: nodes = 87 (changed = 0), splits = 2, n_same = 158, n_diff = 0
+2026-12-18 19:42:58 [debug    ] [llama-server] 0.54.603.692 I slot print_timing: id  0 | task 0 | prompt processing, n_tokens =  81920, progress = 0.62, t =  25.00 s / 3276.28 tokens per second
+2026-12-18 19:42:58 [debug    ] [llama-server] 0.54.603.704 I slot   operator(): id  0 | task 0 | cached n_tokens = 81920, memory_seq_rm [81920, end)
+2026-12-18 19:42:58 [debug    ] [llama-server] 0.54.615.433 I sched_graph_realloc: graph reallocation: nodes = 7363 (changed = 0), splits = 2, n_same = 159, n_diff = 0
+2026-12-18 19:42:58 [debug    ] [llama-server] 0.54.737.054 I sched_graph_realloc: graph reallocation: nodes = 7363 (changed = 0), splits = 2, n_same = 160, n_diff = 0
+2026-12-18 19:42:59 [debug    ] [llama-server] 0.54.901.056 I sched_graph_realloc: graph reallocation: nodes = 7363 (changed = 0), splits = 2, n_same = 161, n_diff = 0
+2026-12-18 19:42:59 [debug    ] [llama-server] 0.55.063.817 I sched_graph_realloc: graph reallocation: nodes = 7363 (changed = 0), splits = 2, n_same = 162, n_diff = 0
+2026-12-18 19:42:59 [debug    ] [llama-server] 0.55.225.017 I sched_graph_realloc: graph reallocation: nodes = 87 (changed = 0), splits = 2, n_same = 159, n_diff = 0
+2026-12-18 19:42:59 [debug    ] [llama-server] 0.55.275.676 I sched_graph_realloc: graph reallocation: nodes = 87 (changed = 0), splits = 2, n_same = 160, n_diff = 0
+2026-12-18 19:42:59 [debug    ] [llama-server] 0.55.281.974 I sched_graph_realloc: graph reallocation: nodes = 87 (changed = 0), splits = 2, n_same = 161, n_diff = 0
+2026-12-18 19:42:59 [debug    ] [llama-server] 0.55.288.309 I sched_graph_realloc: graph reallocation: nodes = 87 (changed = 0), splits = 2, n_same = 162, n_diff = 0
+2026-12-18 19:42:59 [debug    ] [llama-server] 0.55.294.173 I slot print_timing: id  0 | task 0 | prompt processing, n_tokens =  83968, progress = 0.64, t =  25.69 s / 3267.94 tokens per second
+2026-12-18 19:42:59 [debug    ] [llama-server] 0.55.294.181 I slot   operator(): id  0 | task 0 | cached n_tokens = 83968, memory_seq_rm [83968, end)
+2026-12-18 19:42:59 [debug    ] [llama-server] 0.55.306.414 I sched_graph_realloc: graph reallocation: nodes = 7363 (changed = 0), splits = 2, n_same = 163, n_diff = 0
+2026-12-18 19:42:59 [debug    ] [llama-server] 0.55.427.893 I sched_graph_realloc: graph reallocation: nodes = 7363 (changed = 0), splits = 2, n_same = 164, n_diff = 0
+2026-12-18 19:42:59 [debug    ] [llama-server] 0.55.592.017 I sched_graph_realloc: graph reallocation: nodes = 7363 (changed = 0), splits = 2, n_same = 165, n_diff = 0
+2026-12-18 19:43:00 [debug    ] [llama-server] 0.55.753.339 I sched_graph_realloc: graph reallocation: nodes = 7363 (changed = 0), splits = 2, n_same = 166, n_diff = 0
+2026-12-18 19:43:00 [debug    ] [llama-server] 0.55.915.981 I sched_graph_realloc: graph reallocation: nodes = 87 (changed = 0), splits = 2, n_same = 163, n_diff = 0
+2026-12-18 19:43:00 [debug    ] [llama-server] 0.55.966.584 I sched_graph_realloc: graph reallocation: nodes = 87 (changed = 0), splits = 2, n_same = 164, n_diff = 0
+2026-12-18 19:43:00 [debug    ] [llama-server] 0.55.972.980 I sched_graph_realloc: graph reallocation: nodes = 87 (changed = 0), splits = 2, n_same = 165, n_diff = 0
+2026-12-18 19:43:00 [debug    ] [llama-server] 0.55.979.635 I sched_graph_realloc: graph reallocation: nodes = 87 (changed = 0), splits = 2, n_same = 166, n_diff = 0
+2026-12-18 19:43:00 [debug    ] [llama-server] 0.55.985.825 I slot print_timing: id  0 | task 0 | prompt processing, n_tokens =  86016, progress = 0.66, t =  26.39 s / 3259.90 tokens per second
+2026-12-18 19:43:00 [debug    ] [llama-server] 0.55.985.833 I slot   operator(): id  0 | task 0 | cached n_tokens = 86016, memory_seq_rm [86016, end)
+2026-12-18 19:43:00 [debug    ] [llama-server] 0.55.998.927 I sched_graph_realloc: graph reallocation: nodes = 7363 (changed = 0), splits = 2, n_same = 167, n_diff = 0
+2026-12-18 19:43:00 [debug    ] [llama-server] 0.56.125.680 I sched_graph_realloc: graph reallocation: nodes = 7363 (changed = 0), splits = 2, n_same = 168, n_diff = 0
+2026-12-18 19:43:00 [debug    ] [llama-server] 0.56.290.064 I sched_graph_realloc: graph reallocation: nodes = 7363 (changed = 0), splits = 2, n_same = 169, n_diff = 0
+2026-12-18 19:43:00 [debug    ] [llama-server] 0.56.460.144 I sched_graph_realloc: graph reallocation: nodes = 7363 (changed = 0), splits = 2, n_same = 170, n_diff = 0
+2026-12-18 19:43:00 [debug    ] [llama-server] 0.56.625.139 I sched_graph_realloc: graph reallocation: nodes = 87 (changed = 0), splits = 2, n_same = 167, n_diff = 0
+2026-12-18 19:43:00 [debug    ] [llama-server] 0.56.679.715 I sched_graph_realloc: graph reallocation: nodes = 87 (changed = 0), splits = 2, n_same = 168, n_diff = 0
+2026-12-18 19:43:00 [debug    ] [llama-server] 0.56.690.772 I sched_graph_realloc: graph reallocation: nodes = 87 (changed = 0), splits = 2, n_same = 169, n_diff = 0
+2026-12-18 19:43:00 [debug    ] [llama-server] 0.56.702.050 I sched_graph_realloc: graph reallocation: nodes = 87 (changed = 0), splits = 2, n_same = 170, n_diff = 0
+2026-12-18 19:43:00 [debug    ] [llama-server] 0.56.713.719 I slot print_timing: id  0 | task 0 | prompt processing, n_tokens =  88064, progress = 0.67, t =  27.11 s / 3247.92 tokens per second
+2026-12-18 19:43:00 [debug    ] [llama-server] 0.56.713.732 I slot   operator(): id  0 | task 0 | cached n_tokens = 88064, memory_seq_rm [88064, end)
+2026-12-18 19:43:00 [debug    ] [llama-server] 0.56.732.083 I sched_graph_realloc: graph reallocation: nodes = 7363 (changed = 0), splits = 2, n_same = 171, n_diff = 0
+2026-12-18 19:43:01 [debug    ] [llama-server] 0.56.870.566 I sched_graph_realloc: graph reallocation: nodes = 7363 (changed = 0), splits = 2, n_same = 172, n_diff = 0
+2026-12-18 19:43:01 [debug    ] [llama-server] 0.57.048.981 I sched_graph_realloc: graph reallocation: nodes = 7363 (changed = 0), splits = 2, n_same = 173, n_diff = 0
+2026-12-18 19:43:01 [debug    ] [llama-server] 0.57.228.698 I sched_graph_realloc: graph reallocation: nodes = 7363 (changed = 0), splits = 2, n_same = 174, n_diff = 0
+2026-12-18 19:43:01 [debug    ] [llama-server] 0.57.397.965 I sched_graph_realloc: graph reallocation: nodes = 87 (changed = 0), splits = 2, n_same = 171, n_diff = 0
+2026-12-18 19:43:01 [debug    ] [llama-server] 0.57.453.429 I sched_graph_realloc: graph reallocation: nodes = 87 (changed = 0), splits = 2, n_same = 172, n_diff = 0
+2026-12-18 19:43:01 [debug    ] [llama-server] 0.57.467.288 I sched_graph_realloc: graph reallocation: nodes = 87 (changed = 0), splits = 2, n_same = 173, n_diff = 0
+2026-12-18 19:43:01 [debug    ] [llama-server] 0.57.480.638 I sched_graph_realloc: graph reallocation: nodes = 87 (changed = 0), splits = 2, n_same = 174, n_diff = 0
+2026-12-18 19:43:01 [debug    ] [llama-server] 0.57.492.847 I slot print_timing: id  0 | task 0 | prompt processing, n_tokens =  90112, progress = 0.69, t =  27.89 s / 3230.62 tokens per second
+2026-12-18 19:43:01 [debug    ] [llama-server] 0.57.492.874 I slot   operator(): id  0 | task 0 | cached n_tokens = 90112, memory_seq_rm [90112, end)
+2026-12-18 19:43:01 [debug    ] [llama-server] 0.57.515.020 I sched_graph_realloc: graph reallocation: nodes = 7363 (changed = 0), splits = 2, n_same = 175, n_diff = 0
+2026-12-18 19:43:01 [debug    ] [llama-server] 0.57.662.866 I sched_graph_realloc: graph reallocation: nodes = 7363 (changed = 0), splits = 2, n_same = 176, n_diff = 0
+2026-12-18 19:43:02 [debug    ] [llama-server] 0.57.838.908 I sched_graph_realloc: graph reallocation: nodes = 7363 (changed = 0), splits = 2, n_same = 177, n_diff = 0
+2026-12-18 19:43:02 [debug    ] [llama-server] 0.58.018.093 I sched_graph_realloc: graph reallocation: nodes = 7363 (changed = 0), splits = 2, n_same = 178, n_diff = 0
+2026-12-18 19:43:02 [debug    ] [llama-server] 0.58.203.327 I sched_graph_realloc: graph reallocation: nodes = 87 (changed = 0), splits = 2, n_same = 175, n_diff = 0
+2026-12-18 19:43:02 [debug    ] [llama-server] 0.58.254.289 I sched_graph_realloc: graph reallocation: nodes = 87 (changed = 0), splits = 2, n_same = 176, n_diff = 0
+2026-12-18 19:43:02 [debug    ] [llama-server] 0.58.266.719 I sched_graph_realloc: graph reallocation: nodes = 87 (changed = 0), splits = 2, n_same = 177, n_diff = 0
+2026-12-18 19:43:02 [debug    ] [llama-server] 0.58.276.407 I sched_graph_realloc: graph reallocation: nodes = 87 (changed = 0), splits = 2, n_same = 178, n_diff = 0
+2026-12-18 19:43:02 [debug    ] [llama-server] 0.58.285.006 I slot print_timing: id  0 | task 0 | prompt processing, n_tokens =  92160, progress = 0.70, t =  28.69 s / 3212.80 tokens per second
+2026-12-18 19:43:02 [debug    ] [llama-server] 0.58.285.025 I slot   operator(): id  0 | task 0 | cached n_tokens = 92160, memory_seq_rm [92160, end)
+2026-12-18 19:43:02 [debug    ] [llama-server] 0.58.302.186 I sched_graph_realloc: graph reallocation: nodes = 7363 (changed = 0), splits = 2, n_same = 179, n_diff = 0
+2026-12-18 19:43:02 [debug    ] [llama-server] 0.58.435.813 I sched_graph_realloc: graph reallocation: nodes = 7363 (changed = 0), splits = 2, n_same = 180, n_diff = 0
+2026-12-18 19:43:02 [debug    ] [llama-server] 0.58.622.995 I sched_graph_realloc: graph reallocation: nodes = 7363 (changed = 0), splits = 2, n_same = 181, n_diff = 0
+2026-12-18 19:43:03 [debug    ] [llama-server] 0.58.805.664 I sched_graph_realloc: graph reallocation: nodes = 7363 (changed = 0), splits = 2, n_same = 182, n_diff = 0
+2026-12-18 19:43:03 [debug    ] [llama-server] 0.58.981.243 I sched_graph_realloc: graph reallocation: nodes = 87 (changed = 0), splits = 2, n_same = 179, n_diff = 0
+2026-12-18 19:43:03 [debug    ] [llama-server] 0.59.036.047 I sched_graph_realloc: graph reallocation: nodes = 87 (changed = 0), splits = 2, n_same = 180, n_diff = 0
+2026-12-18 19:43:03 [debug    ] [llama-server] 0.59.049.009 I sched_graph_realloc: graph reallocation: nodes = 87 (changed = 0), splits = 2, n_same = 181, n_diff = 0
+2026-12-18 19:43:03 [debug    ] [llama-server] 0.59.061.423 I sched_graph_realloc: graph reallocation: nodes = 87 (changed = 0), splits = 2, n_same = 182, n_diff = 0
+2026-12-18 19:43:03 [debug    ] [llama-server] 0.59.069.734 I slot print_timing: id  0 | task 0 | prompt processing, n_tokens =  94208, progress = 0.72, t =  29.47 s / 3196.74 tokens per second
+2026-12-18 19:43:03 [debug    ] [llama-server] 0.59.069.744 I slot   operator(): id  0 | task 0 | cached n_tokens = 94208, memory_seq_rm [94208, end)
+2026-12-18 19:43:03 [debug    ] [llama-server] 0.59.088.346 I sched_graph_realloc: graph reallocation: nodes = 7363 (changed = 0), splits = 2, n_same = 183, n_diff = 0
+2026-12-18 19:43:03 [debug    ] [llama-server] 0.59.228.238 I sched_graph_realloc: graph reallocation: nodes = 7363 (changed = 0), splits = 2, n_same = 184, n_diff = 0
+2026-12-18 19:43:03 [info     ] engine_stats                   decode_calls_s=1.4 gen_tok_s=0.0 prompt_tok_s=0.0 running=1 waiting=0
+2026-12-18 19:43:03 [debug    ] [llama-server] 0.59.410.620 I sched_graph_realloc: graph reallocation: nodes = 7363 (changed = 0), splits = 2, n_same = 185, n_diff = 0
+2026-12-18 19:43:03 [debug    ] [llama-server] 0.59.599.047 I sched_graph_realloc: graph reallocation: nodes = 7363 (changed = 0), splits = 2, n_same = 186, n_diff = 0
+2026-12-18 19:43:04 [debug    ] [llama-server] 0.59.771.690 I sched_graph_realloc: graph reallocation: nodes = 87 (changed = 0), splits = 2, n_same = 183, n_diff = 0
+2026-12-18 19:43:04 [debug    ] [llama-server] 0.59.824.932 I sched_graph_realloc: graph reallocation: nodes = 87 (changed = 0), splits = 2, n_same = 184, n_diff = 0
+2026-12-18 19:43:04 [debug    ] [llama-server] 0.59.834.838 I sched_graph_realloc: graph reallocation: nodes = 87 (changed = 0), splits = 2, n_same = 185, n_diff = 0
+2026-12-18 19:43:04 [debug    ] [llama-server] 0.59.849.630 I sched_graph_realloc: graph reallocation: nodes = 87 (changed = 0), splits = 2, n_same = 186, n_diff = 0
+2026-12-18 19:43:04 [debug    ] [llama-server] 0.59.862.795 I slot print_timing: id  0 | task 0 | prompt processing, n_tokens =  96256, progress = 0.73, t =  30.26 s / 3180.64 tokens per second
+2026-12-18 19:43:04 [debug    ] [llama-server] 0.59.862.803 I slot   operator(): id  0 | task 0 | cached n_tokens = 96256, memory_seq_rm [96256, end)
+2026-12-18 19:43:04 [debug    ] [llama-server] 0.59.877.573 I sched_graph_realloc: graph reallocation: nodes = 7363 (changed = 0), splits = 2, n_same = 187, n_diff = 0
+2026-12-18 19:43:04 [info     ] [llama-server] 0.59.928.049 W srv          stop: cancel task, id_task = 0
+2026-12-18 19:43:04 [debug    ] [llama-server] 1.00.006.125 I sched_graph_realloc: graph reallocation: nodes = 7363 (changed = 0), splits = 2, n_same = 188, n_diff = 0
+2026-12-18 19:43:04 [debug    ] [llama-server] 1.00.177.627 I sched_graph_realloc: graph reallocation: nodes = 7363 (changed = 0), splits = 2, n_same = 189, n_diff = 0
+2026-12-18 19:43:04 [debug    ] [llama-server] 1.00.348.946 I sched_graph_realloc: graph reallocation: nodes = 7363 (changed = 0), splits = 2, n_same = 190, n_diff = 0
+2026-12-18 19:43:04 [debug    ] [llama-server] 1.00.517.500 I sched_graph_realloc: graph reallocation: nodes = 87 (changed = 0), splits = 2, n_same = 187, n_diff = 0
+2026-12-18 19:43:04 [debug    ] [llama-server] 1.00.570.743 I sched_graph_realloc: graph reallocation: nodes = 87 (changed = 0), splits = 2, n_same = 188, n_diff = 0
+2026-12-18 19:43:04 [debug    ] [llama-server] 1.00.579.512 I sched_graph_realloc: graph reallocation: nodes = 87 (changed = 0), splits = 2, n_same = 189, n_diff = 0
+2026-12-18 19:43:04 [debug    ] [llama-server] 1.00.591.306 I sched_graph_realloc: graph reallocation: nodes = 87 (changed = 0), splits = 2, n_same = 190, n_diff = 0
+2026-12-18 19:43:04 [debug    ] [llama-server] 1.00.598.268 I que    start_loop: yield to queue: 48 yields, 3 woke the worker (lazy wake on)
+2026-12-18 19:43:04 [debug    ] [llama-server] 1.00.598.406 I srv    operator(): operator(): cleaning up before exit...
+2026-12-18 19:43:04 [debug    ] [llama-server] 1.00.599.273 I common_memory_breakdown_print: | memory breakdown [MiB] | total   free     self   model   context   compute    unaccounted |
+2026-12-18 19:43:04 [debug    ] [llama-server] 1.00.599.277 I common_memory_breakdown_print: |   - CUDA0 (RTX 3090)   | 24126 =  827 + (21763 = 19221 +    1876 +     664) +        1535 |
+2026-12-18 19:43:04 [debug    ] [llama-server] 1.00.599.277 I common_memory_breakdown_print: |   - Host               |                 11407 = 11320 +       0 +      87                |
+2026-12-18 19:43:04 [debug    ] [llama-server] 1.00.600.061 I ~llama_context: kept graph plans (LLAMA_SCHED_SIZE_CACHE): 1 saved, 0 restored, 0 no longer valid
+2026-12-18 19:43:04 [debug    ] [llama-server] 1.00.682.728 I ~llama_memory_hybrid_idx: k-pool scratch reused by 48 of 49 batch contexts (LLAMA_QSA_KPOOL_REUSE=0 turns it off)
+2026-12-18 19:43:05 [debug    ] [llama-server] 1.00.814.680 I ~llama_memory_hybrid_idx: k-pool scratch reused by 48 of 49 batch contexts (LLAMA_QSA_KPOOL_REUSE=0 turns it off)
+2026-12-18 19:43:06 [info     ] attempt log closed reason=killed exit_code=0 path=/exdata/dev/tmp/qwen4-benchmark/home/.unsloth/studio/logs/llama-server/llama-1797622924-port-53203-try0.log
+2026-12-18 19:43:06 [info     ] Unloaded GGUF model: Qwen4-35B-A3B-UD-IQ4_XS-00001-of-00002
+unload True Fri Dec 18 19:43:06 2026
+Traceback (most recent call last):
+  File "/exdata/dev/tmp/qwen4-benchmark/scripts/run_unsloth.py", line 54, in <module>
+    run(cfg,ctx,opt,ctx>4096,bool(os.getenv('Q4_PROBE')))
+  File "/exdata/dev/tmp/qwen4-benchmark/scripts/run_unsloth.py", line 42, in run
+    longrun(cfg,'unsloth',0,[512,4096,16384,32768,65536,131072,261543])
+  File "/exdata/dev/tmp/qwen4-benchmark/scripts/bench.py", line 149, in longrun
+    p,code=archive(port,length,i)
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/exdata/dev/tmp/qwen4-benchmark/scripts/bench.py", line 90, in record
+    now=time.strftime('%F %T')
+                              ^
+  File "/exdata/dev/tmp/qwen4-benchmark/scripts/bench.py", line 62, in req
+    if line==b'[DONE]':break
+        ^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/json/__init__.py", line 346, in loads
+    return _default_decoder.decode(s)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/json/decoder.py", line 337, in decode
+    obj, end = self.raw_decode(s, idx=_w(s, 0).end())
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/json/decoder.py", line 355, in raw_decode
+    raise JSONDecodeError("Expecting value", s, err.value) from None
+json.decoder.JSONDecodeError: Expecting value: line 1 column 1 (char 0)

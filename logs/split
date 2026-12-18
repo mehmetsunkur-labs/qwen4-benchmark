@@ -1,0 +1,39 @@
+{'options': {'gguf_path': '/exdata/dev/tmp/qwen4-benchmark/models/UD-IQ4_XS/Qwen4-35B-A3B-UD-IQ4_XS-00001-of-00002.gguf', 'model_identifier': 'Qwen4-35B-A3B-UD-IQ4_XS-00001-of-00002', 'n_ctx': 4096, 'disable_vision': True, 'n_parallel': 1, 'speculative_type': 'mtp', 'spec_draft_n_max': 4}, 'launch': [['/exdata/dev/tmp/qwen4-benchmark/home/.unsloth/llama.cpp/llama-server', '-m', '/exdata/dev/tmp/qwen4-benchmark/models/UD-IQ4_XS/Qwen4-35B-A3B-UD-IQ4_XS-00001-of-00002.gguf', '--port', '18081', '--parallel', '1', '--flash-attn', 'on', '--no-context-shift', '-c', '4096', '--ubatch-size', '2048', '--video-fps', '1', '--video-timestamp-interval', '2000', '--alias', 'Qwen4-35B-A3B-UD-IQ4_XS-00001-of-00002', '-ngl', '-1', '--fit', 'off', '--metrics', '--slot-save-path', '/exdata/dev/tmp/qwen4-benchmark/home/.unsloth/studio/cache/llama-slots', '--jinja', '--verbosity', '4', '--spec-type', 'draft-mtp', '--spec-draft-n-max', '4', '--spec-draft-sampling', 'probabilistic', '--reasoning', 'on', '--chat-template-kwargs', '{"preserve_thinking": true}', '--load-mode', 'none', '--lazy-mode', 'off', '--no-mmproj-auto', '--host', '127.0.0.1', '--split-mode', 'layer', '--tensor-split', '23,3', '--no-webui']], 'load_seconds': 30.057618772028945, 'visible': 'G3090,G3060', 'gpu': [[352.0, 23.233, 65, 0, 1282, 1830336.738], [450.9375, 22.531, 58, 0, 210, 12045618.649]]}
+Traceback (most recent call last):
+  File "/exdata/dev/tmp/qwen4-benchmark/scripts/split.py", line 23, in <module>
+    assert 'CUDA1 model buffer size' in P('logs/split-server.log').read_text()
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError
+{'options': {'gguf_path': '/exdata/dev/tmp/qwen4-benchmark/models/UD-IQ4_XS/Qwen4-35B-A3B-UD-IQ4_XS-00001-of-00002.gguf', 'model_identifier': 'Qwen4-35B-A3B-UD-IQ4_XS-00001-of-00002', 'n_ctx': 4096, 'disable_vision': True, 'n_parallel': 1, 'speculative_type': 'mtp', 'spec_draft_n_max': 4}, 'launch': [['/exdata/dev/tmp/qwen4-benchmark/home/.unsloth/llama.cpp/llama-server', '-m', '/exdata/dev/tmp/qwen4-benchmark/models/UD-IQ4_XS/Qwen4-35B-A3B-UD-IQ4_XS-00001-of-00002.gguf', '--port', '18081', '--parallel', '1', '--flash-attn', 'on', '--no-context-shift', '-c', '4096', '--ubatch-size', '2048', '--video-fps', '1', '--video-timestamp-interval', '2000', '--alias', 'Qwen4-35B-A3B-UD-IQ4_XS-00001-of-00002', '-ngl', '-1', '--fit', 'off', '--metrics', '--slot-save-path', '/exdata/dev/tmp/qwen4-benchmark/home/.unsloth/studio/cache/llama-slots', '--jinja', '--verbosity', '4', '--spec-type', 'draft-mtp', '--spec-draft-n-max', '4', '--spec-draft-sampling', 'probabilistic', '--reasoning', 'on', '--chat-template-kwargs', '{"preserve_thinking": true}', '--load-mode', 'none', '--lazy-mode', 'off', '--no-mmproj-auto', '--host', '127.0.0.1', '--split-mode', 'layer', '--tensor-split', '23,3', '--no-webui']], 'load_seconds': 33.079321236000396, 'visible': 'G3090,G3060', 'gpu': [[4153.875, 23.688, 66, 0, 1282, 1845900.227], [19021.0, 117.859, 62, 21, 1695, 12080201.081]]}
+2026-12-18 19:40:49 G2-4096-warm-0 in 74 out 128 server 157.3 stream 156.0 prompt 143.6 TTFT 516.7 ms wall 1.33 s 
+2026-12-18 19:40:51 G2-4096-warm-1 in 74 out 128 server 155.7 stream 154.5 prompt 412.3 TTFT 271.0 ms wall 1.09 s 
+2026-12-18 19:40:52 G2-4096-short-0 in 46 out 128 server 145.5 stream 144.4 prompt 340.4 TTFT 204.2 ms wall 1.08 s 
+2026-12-18 19:40:53 G2-4096-code-0 in 71 out 512 server 185.7 stream 185.4 prompt 495.1 TTFT 203.6 ms wall 2.96 s 
+2026-12-18 19:40:56 G2-4096-reason-0 in 94 out 512 server 151.0 stream 150.7 prompt 569.8 TTFT 249.7 ms wall 3.64 s 
+2026-12-18 19:41:00 G2-4096-prose-0 in 71 out 512 server 123.9 stream 123.6 prompt 353.9 TTFT 313.4 ms wall 4.45 s 
+2026-12-18 19:41:04 G2-4096-short-1 in 46 out 128 server 114.4 stream 113.4 prompt 267.6 TTFT 272.8 ms wall 1.39 s 
+2026-12-18 19:41:05 G2-4096-code-1 in 71 out 512 server 157.7 stream 157.4 prompt 247.9 TTFT 427.4 ms wall 3.68 s 
+2026-12-18 19:41:09 G2-4096-reason-1 in 94 out 512 server 141.4 stream 141.1 prompt 327.5 TTFT 406.5 ms wall 4.03 s 
+2026-12-18 19:41:13 G2-4096-prose-1 in 71 out 512 server 119.7 stream 119.4 prompt 361.6 TTFT 276.6 ms wall 4.56 s 
+2026-12-18 19:41:18 G2-4096-short-2 in 46 out 128 server 152.2 stream 150.9 prompt 337.1 TTFT 207.1 ms wall 1.05 s 
+2026-12-18 19:41:19 G2-4096-code-2 in 71 out 512 server 211.1 stream 210.7 prompt 572.9 TTFT 184.7 ms wall 2.61 s 
+2026-12-18 19:41:22 G2-4096-reason-2 in 94 out 512 server 158.5 stream 158.2 prompt 682.4 TTFT 216.6 ms wall 3.45 s 
+2026-12-18 19:41:25 G2-4096-prose-2 in 71 out 512 server 129.7 stream 129.4 prompt 509.8 TTFT 215.3 ms wall 4.16 s 
+2026-12-18 19:41:29 G2-4096-short-3 in 46 out 128 server 135.7 stream 134.6 prompt 300.8 TTFT 235.5 ms wall 1.18 s 
+2026-12-18 19:41:30 G2-4096-code-3 in 71 out 512 server 185.1 stream 184.7 prompt 383.2 TTFT 278.8 ms wall 3.05 s 
+2026-12-18 19:41:33 G2-4096-reason-3 in 94 out 512 server 166.8 stream 166.5 prompt 435.7 TTFT 308.2 ms wall 3.38 s 
+2026-12-18 19:41:37 G2-4096-prose-3 in 71 out 512 server 113.7 stream 113.4 prompt 410.1 TTFT 259.2 ms wall 4.76 s 
+2026-12-18 19:41:42 G2-4096-short-4 in 46 out 128 server 129.1 stream 128.1 prompt 191.6 TTFT 342.4 ms wall 1.33 s 
+2026-12-18 19:41:43 G2-4096-code-4 in 71 out 512 server 162.0 stream 161.7 prompt 364.4 TTFT 287.1 ms wall 3.45 s 
+2026-12-18 19:41:46 G2-4096-reason-4 in 94 out 512 server 141.1 stream 140.8 prompt 531.9 TTFT 263.1 ms wall 3.89 s 
+2026-12-18 19:41:50 G2-4096-prose-4 in 71 out 512 server 114.5 stream 114.3 prompt 357.1 TTFT 296.4 ms wall 4.77 s 
+2026-12-18 19:41:55 G2-4096-check-0 in 42 out 11 server 140.2 stream 169.3 prompt 221.7 TTFT 293.7 ms wall 0.37 s 
+2026-12-18 19:41:56 G2-4096-check-1 in 34 out 3 server 70.3 stream 46.9 prompt 260.7 TTFT 199.9 ms wall 0.24 s 
+2026-12-18 19:41:56 G2-4096-check-2 in 33 out 6 server 85.4 stream 71.1 prompt 238.9 TTFT 203.2 ms wall 0.27 s 
+2026-12-18 19:41:56 G2-4096-check-3 in 63 out 7 server 95.6 stream 81.8 prompt 424.7 TTFT 214.7 ms wall 0.29 s 
+2026-12-18 19:41:56 G2-4096-check-4 in 46 out 4 server 130.3 stream 97.7 prompt 339.7 TTFT 202.9 ms wall 0.23 s 
+2026-12-18 19:41:57 G2-4096-check-5 in 49 out 8 server 158.0 stream 138.4 prompt 366.8 TTFT 197.7 ms wall 0.25 s 
+2026-12-18 19:41:57 G2-4096-check-6 in 50 out 2 server 55.5 stream 0.0 prompt 362.7 TTFT 199.4 ms wall 0.24 s 
+2026-12-18 19:41:57 G2-4096-check-7 in 40 out 9 server 111.2 stream 98.8 prompt 285.6 TTFT 206.2 ms wall 0.29 s 
+2026-12-18 19:41:57 G2-4096-check-8 in 37 out 2 server 58.0 stream 0.0 prompt 272.3 TTFT 206.4 ms wall 0.24 s 
+2026-12-18 19:41:58 G2-4096-check-9 in 39 out 3 server 58.8 stream 64.7 prompt 284.3 TTFT 200.5 ms wall 0.25 s 

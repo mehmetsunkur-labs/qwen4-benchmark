@@ -1,0 +1,88 @@
+{
+  "options": {
+    "gguf_path": "/exdata/dev/tmp/qwen4-benchmark/models/UD-IQ4_XS/Qwen4-35B-A3B-UD-IQ4_XS-00001-of-00002.gguf",
+    "model_identifier": "Qwen4-35B-A3B-UD-IQ4_XS-00001-of-00002",
+    "n_ctx": 4096,
+    "disable_vision": true,
+    "n_parallel": 1,
+    "speculative_type": "mtp",
+    "spec_draft_n_max": 4,
+    "gpu_memory_mode": "manual",
+    "tensor_split": [
+      23.0,
+      3.0
+    ],
+    "preserve_multi_gpu_on_layer": true
+  },
+  "launch": [
+    [
+      "/exdata/dev/tmp/qwen4-benchmark/home/.unsloth/llama.cpp/llama-server",
+      "-m",
+      "/exdata/dev/tmp/qwen4-benchmark/models/UD-IQ4_XS/Qwen4-35B-A3B-UD-IQ4_XS-00001-of-00002.gguf",
+      "--port",
+      "51397",
+      "--parallel",
+      "1",
+      "--flash-attn",
+      "on",
+      "--no-context-shift",
+      "-c",
+      "4096",
+      "--ubatch-size",
+      "2048",
+      "--video-fps",
+      "1",
+      "--video-timestamp-interval",
+      "2000",
+      "--alias",
+      "Qwen4-35B-A3B-UD-IQ4_XS-00001-of-00002",
+      "--fit",
+      "on",
+      "--metrics",
+      "--slot-save-path",
+      "/exdata/dev/tmp/qwen4-benchmark/home/.unsloth/studio/cache/llama-slots",
+      "--fit-ctx",
+      "4096",
+      "--fit-target",
+      "992",
+      "--jinja",
+      "--verbosity",
+      "4",
+      "--spec-type",
+      "draft-mtp",
+      "--spec-draft-n-max",
+      "4",
+      "--spec-draft-sampling",
+      "probabilistic",
+      "--reasoning",
+      "on",
+      "--chat-template-kwargs",
+      "{\"preserve_thinking\": true}",
+      "--api-key-file",
+      "/exdata/dev/tmp/qwen4-benchmark/home/.unsloth/studio/auth/llama_api_key_5cba0ed988032c72",
+      "--load-mode",
+      "none",
+      "--no-mmproj-auto"
+    ]
+  ],
+  "load_seconds": 26.60763979703188,
+  "visible": "G3090,G3060",
+  "gpu": [
+    [
+      469.875,
+      10.801,
+      64,
+      1,
+      210,
+      1808343.768
+    ],
+    [
+      21337.0,
+      136.537,
+      65,
+      0,
+      1920,
+      12003746.021
+    ]
+  ]
+}

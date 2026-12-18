@@ -1,0 +1,45 @@
+short 0 46 <|im_start|>user
+A. Write a practical Python tutorial on sorting a list of dictionaries by multiple keys, with complete worked examples, tests, and explanations. Include at least ten examples. Please Please Please<|im_end|>
+<|im_start|>assistant
+<think></think>
+short 1 46 
+short 2 46 
+short 3 46 
+short 4 46 
+code 0 71 
+code 1 71 
+code 2 71 
+code 3 71 
+code 4 71 
+reason 0 94 
+reason 1 94 
+reason 2 94 
+reason 3 94 
+reason 4 94 
+prose 0 71 
+prose 1 71 
+prose 2 71 
+prose 3 71 
+prose 4 71 
+2026-12-18 18:29:15 A-4096-warm-0 in 74 out 128 server 111.2 stream 110.4 prompt 62.8 TTFT 81783.8 ms wall 82.93 s 
+2026-12-18 18:30:38 A-4096-warm-1 in 74 out 128 server 126.9 stream 125.9 prompt 624.4 TTFT 182.3 ms wall 1.19 s 
+2026-12-18 18:30:39 A-4096-short-0 in 46 out 128 server 11.4 stream 11.3 prompt 380.6 TTFT 182.6 ms wall 11.43 s 
+2026-12-18 18:30:51 A-4096-code-0 in 71 out 512 server 62.7 stream 62.6 prompt 457.1 TTFT 225.6 ms wall 8.39 s 
+2026-12-18 18:30:59 A-4096-reason-0 in 94 out 512 server 107.6 stream 107.3 prompt 645.4 TTFT 214.4 ms wall 4.97 s 
+2026-12-18 18:31:04 A-4096-prose-0 in 71 out 512 server 89.4 stream 89.3 prompt 441.9 TTFT 229.7 ms wall 5.95 s 
+2026-12-18 18:31:10 A-4096-short-1 in 46 out 128 server 91.6 stream 90.9 prompt 392.9 TTFT 190.7 ms wall 1.59 s 
+2026-12-18 18:31:12 A-4096-code-1 in 71 out 512 server 111.4 stream 111.2 prompt 431.1 TTFT 250.6 ms wall 4.85 s 
+2026-12-18 18:31:16 A-4096-reason-1 in 94 out 512 server 111.9 stream 111.7 prompt 678.6 TTFT 207.0 ms wall 4.78 s 
+2026-12-18 18:31:21 A-4096-prose-1 in 71 out 512 server 88.2 stream 88.0 prompt 535.9 TTFT 204.4 ms wall 6.01 s 
+2026-12-18 18:31:27 A-4096-short-2 in 46 out 128 server 103.0 stream 102.2 prompt 375.6 TTFT 197.1 ms wall 1.44 s 
+2026-12-18 18:31:29 A-4096-code-2 in 71 out 512 server 107.6 stream 107.3 prompt 564.3 TTFT 185.5 ms wall 4.95 s 
+2026-12-18 18:31:34 A-4096-reason-2 in 94 out 512 server 111.3 stream 111.0 prompt 574.1 TTFT 230.9 ms wall 4.83 s 
+2026-12-18 18:31:39 A-4096-prose-2 in 71 out 512 server 99.4 stream 99.2 prompt 423.5 TTFT 258.2 ms wall 5.41 s 
+2026-12-18 18:31:44 A-4096-short-3 in 46 out 128 server 93.8 stream 93.1 prompt 408.3 TTFT 181.0 ms wall 1.55 s 
+2026-12-18 18:31:46 A-4096-code-3 in 71 out 512 server 118.7 stream 118.5 prompt 583.0 TTFT 174.6 ms wall 4.49 s 
+2026-12-18 18:31:50 A-4096-reason-3 in 94 out 512 server 123.3 stream 123.1 prompt 579.5 TTFT 238.0 ms wall 4.39 s 
+2026-12-18 18:31:55 A-4096-prose-3 in 71 out 512 server 93.0 stream 92.8 prompt 444.3 TTFT 252.1 ms wall 5.76 s 
+2026-12-18 18:32:00 A-4096-short-4 in 46 out 128 server 116.4 stream 115.5 prompt 358.8 TTFT 203.4 ms wall 1.30 s 
+2026-12-18 18:32:02 A-4096-code-4 in 71 out 512 server 112.2 stream 112.0 prompt 460.9 TTFT 220.0 ms wall 4.78 s 
+2026-12-18 18:32:07 A-4096-reason-4 in 94 out 512 server 115.2 stream 115.0 prompt 713.1 TTFT 193.5 ms wall 4.64 s 
+2026-12-18 18:32:11 A-4096-prose-4 in 71 out 512 server 91.7 stream 91.6 prompt 516.7 TTFT 203.0 ms wall 5.78 s 
